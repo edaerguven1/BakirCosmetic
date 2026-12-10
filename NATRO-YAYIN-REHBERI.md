@@ -26,7 +26,7 @@ Aşağıdaki dosya ve klasörleri web kök dizinine yükleyin:
 
 - `index.html`, `about.html`, `products.html`, `product-detail.html`
 - `studio.html`, `contact.html`, `catalogs.html`, `404.html`
-- `style.css`, `mobile.css`, `main.js`, `privacy-modal.js`, `cursor.js`, `hero-slider.js`, `carousel-3d.js`
+- `style.css`, `mobile.css`, `main.js`, `privacy-modal.js`, `cursor.js`, `hero-slider.js`, `image-stream.js`
 - `assets/css/`, `assets/js/`
 - `assets/`, `data/products_db.js`, `robots.txt`
 

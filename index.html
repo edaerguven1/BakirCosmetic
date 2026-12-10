@@ -15,11 +15,32 @@
     <link rel="stylesheet" href="assets/css/fonts.css?v=1">
     <link rel="stylesheet" href="assets/css/fontawesome.min.css?v=2">
 
-    <link rel="stylesheet" href="style.css?v=43">
-    <link rel="stylesheet" href="mobile.css?v=40" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="style.css?v=54">
+    <link rel="stylesheet" href="mobile.css?v=62" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="product-showcase.css?v=14">
 
     <!-- Font Awesome (for icons) -->
     <link rel="icon" type="image/png" href="assets/images/logoo2.png">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Store",
+            "name": "Bakır Cosmetic",
+            "description": "Profesyonel kuaför ürünleri tedariki ve anahtar teslim salon tasarımı.",
+            "telephone": "+90 532 175 08 18",
+            "email": "info@bakircosmetic.com",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Ertuğrul Gazi, 330. Sk.",
+                "postalCode": "63300",
+                "addressLocality": "Şanlıurfa",
+                "addressCountry": "TR"
+            },
+            "sameAs": [
+                "https://www.instagram.com/bakircozmetic/"
+            ]
+        }
+    </script>
 </head>
 
 <body>
@@ -72,7 +93,7 @@
         <div class="hero-slides">
             <!-- Slide 1: Bakım -->
             <div class="hero-slide active" data-slide="0">
-                <div class="hero-slide-bg" style="background-image: url('assets/images/olaplex.webp');"></div>
+                <div class="hero-slide-bg" data-bg="assets/images/olaplex.webp" data-mobile-bg="assets/images/hero-mobile-olaplex.jpg" style="background-image: url('assets/images/olaplex.webp');"></div>
                 <div class="hero-slide-overlay overlay-right"></div>
                 <div class="hero-content content-right">
                     <span class="hero-brand-badge animate-item">PROFESYONEL SAÇ BAKIMI</span>
@@ -88,26 +109,9 @@
                 </div>
             </div>
 
-            <!-- Slide 2: Sarı Uzmanlığı -->
+            <!-- Slide 2: Şekillendirme -->
             <div class="hero-slide" data-slide="1">
-                <div class="hero-slide-bg" style="background-image: url('assets/images/blondMe.webp');"></div>
-                <div class="hero-slide-overlay overlay-left"></div>
-                <div class="hero-content content-left">
-                    <span class="hero-brand-badge animate-item">KUSURSUZ AÇMA İŞLEMLERİ</span>
-                    <h2 class="hero-title animate-item">
-                        <span class="slide-text-line">SARININ EN GÜÇLÜ</span>
-                        <span class="slide-text-line text-copper">VE PARLAK HALİ</span>
-                    </h2>
-                    <p class="hero-subtitle animate-item">Saçı yıpratmadan güvenle açan, göz alıcı ve nefes kesen sarı tonları yaratmanızı sağlayan üstün performanslı seriler.</p>
-                    <div class="hero-actions animate-item">
-                        <a href="products.html" class="btn btn-copper">ÜRÜNLERİ İNCELE <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Slide 3: Şekillendirme -->
-            <div class="hero-slide" data-slide="2">
-                <div class="hero-slide-bg" style="background-image: url('assets/images/osis.webp?v=20260722');"></div>
+                <div class="hero-slide-bg" data-bg="assets/images/osis.webp?v=20260722" data-mobile-bg="assets/images/hero-mobile-osis.jpg"></div>
                 <div class="hero-slide-overlay overlay-right"></div>
                 <div class="hero-content content-right">
                     <span class="hero-brand-badge animate-item">YARATICI ŞEKİLLENDİRME</span>
@@ -122,46 +126,29 @@
                 </div>
             </div>
 
-            <!-- Slide 4: Boya -->
-            <div class="hero-slide" data-slide="3">
-                <div class="hero-slide-bg" style="background-image: url('assets/images/igora.webp');"></div>
-                <div class="hero-slide-overlay overlay-center"></div>
-                <div class="hero-content content-center">
-                    <span class="hero-brand-badge animate-item">PROFESYONEL RENKLENDİRME</span>
-                    <h2 class="hero-title animate-item">
-                        <span class="slide-text-line">CANLI RENKLER</span>
-                        <span class="slide-text-line text-copper">KUSURSUZ KAPAMA</span>
-                    </h2>
-                    <p class="hero-subtitle animate-item">İstenmeyen yansımaları önleyen, mükemmel beyaz kapama gücüne sahip zengin renk paletleriyle müşterilerinizi her defasında şaşırtın.</p>
-                    <div class="hero-actions animate-item">
-                        <a href="products.html" class="btn btn-copper">BOYA SERİSİNİ İNCELE <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Slide 5: Bitkisel -->
-            <div class="hero-slide" data-slide="4">
-                <div class="hero-slide-bg" style="background-image: url('assets/images/morfose10.webp');"></div>
+            <!-- Slide 3: Morfose -->
+            <div class="hero-slide" data-slide="2">
+                <div class="hero-slide-bg" data-bg="assets/images/morfose10.webp" data-mobile-bg="assets/images/hero-mobile-morfose.jpg"></div>
                 <div class="hero-slide-overlay overlay-left"></div>
                 <div class="hero-content content-left">
-                    <span class="hero-brand-badge animate-item">GÜÇLÜ VE PARLAK SONUÇLAR</span>
+                    <span class="hero-brand-badge animate-item">MORFOSE PROFESYONEL BAKIM</span>
                     <h2 class="hero-title animate-item">
                         <span class="slide-text-line">ÖZEL FORMÜLLERLE</span>
                         <span class="slide-text-line text-copper">SAĞLIKLI DÖNÜŞÜM</span>
                     </h2>
-                    <p class="hero-subtitle animate-item">Saçın doğal yapısını koruyan, nem dengesini sağlayan ve işlemler sonrasında dahi uzun süre kalıcı parlaklık sunan lüks içerikler.</p>
+                    <p class="hero-subtitle animate-item">Saçın doğal yapısını koruyan, nem dengesini sağlayan ve işlemler sonrasında uzun süreli parlaklık sunan profesyonel bakım serileri.</p>
                     <div class="hero-actions animate-item">
-                        <a href="products.html" class="btn btn-copper">BAKIM ÜRÜNLERİ <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="products.html?brand=Morfose" class="btn btn-copper">MORFOSE ÜRÜNLERİ <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
 
-            <!-- Slide 6: İlham Veren -->
-            <div class="hero-slide" data-slide="5">
-                <div class="hero-slide-bg" style="background-image: url('assets/images/momo.webp');"></div>
+            <!-- Slide 4: Momo -->
+            <div class="hero-slide" data-slide="3">
+                <div class="hero-slide-bg" data-bg="assets/images/momo.webp" data-mobile-bg="assets/images/hero-mobile-momo.jpg"></div>
                 <div class="hero-slide-overlay overlay-right"></div>
                 <div class="hero-content content-right">
-                    <span class="hero-brand-badge animate-item">SALONUNUZA DEĞER KATAR</span>
+                    <span class="hero-brand-badge animate-item">MOMO SALON SEÇKİSİ</span>
                     <h2 class="hero-title animate-item">
                         <span class="slide-text-line">İLHAM VEREN</span>
                         <span class="slide-text-line text-copper">YENİLİKÇİ ÜRÜNLER</span>
@@ -196,14 +183,6 @@
             </button>
             <button class="hero-dot" data-slide="3" aria-label="Slide 4">
                 <span class="dot-num">04</span>
-                <div class="dot-progress"></div>
-            </button>
-            <button class="hero-dot" data-slide="4" aria-label="Slide 5">
-                <span class="dot-num">05</span>
-                <div class="dot-progress"></div>
-            </button>
-            <button class="hero-dot" data-slide="5" aria-label="Slide 6">
-                <span class="dot-num">06</span>
                 <div class="dot-progress"></div>
             </button>
         </div>
@@ -272,153 +251,84 @@
         </div>
     </div>
 
-    <!-- Dual Service Section -->
-    <section class="split-section" id="about">
-        <div class="split-side left-side">
-            <div class="content">
-                <h2>Profesyonel Tedarik</h2>
-                <p>Global markaların en yeni serileri, teknik ekipmanlar ve sarf malzemeleri. Eksiksiz lojistik ağı.</p>
-                <a href="#products" class="link-arrow">Ürünleri İncele <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-            <div class="bg-image" style="background-image: url('assets/images/supply-bg.webp');"></div>
-        </div>
-        <div class="split-side right-side">
-            <div class="content">
-                <h2>Mimari & Tasarım</h2>
-                <p>Müşteri deneyimini dönüştüren lüks salon tasarımları. 3D modellemeden anahtar teslim uygulamaya.</p>
-                <a href="#studio" class="link-arrow">Projelerimiz <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-            <div class="bg-image" style="background-image: url('assets/images/design-bg.webp');"></div>
+    <!-- Brand Manifesto -->
+    <section class="brand-manifesto" id="about" aria-labelledby="manifesto-title">
+        <div class="brand-manifesto-inner">
+            <h2 id="manifesto-title" class="manifesto-title">
+                <span class="manifesto-word">Güzelliğin</span>
+                <span class="manifesto-word">ötesinde,</span>
+                <em class="manifesto-word">birlikte</em>
+                <span class="manifesto-word">değer</span>
+                <span class="manifesto-word">yaratıyoruz.</span>
+            </h2>
+            <p class="manifesto-description">Profesyonel güzellik dünyasının ihtiyaçlarını anlıyor, sektörün bugününe ve geleceğine değer katıyoruz.</p>
+            <ul class="manifesto-values" aria-label="Marka değerlerimiz">
+                <li>Uzmanlık</li>
+                <li>Güven</li>
+                <li>İnovasyon</li>
+            </ul>
         </div>
     </section>
 
-    <!-- Cosmetic / Luxury Sticky Scroll Experience -->
-    <section id="cosmetic-rituals" class="studio-sticky-section">
-        <div class="sticky-wrapper">
-            <!-- Left Side (Sticky) -->
-            <div class="sticky-left">
-                <span class="label">KOZMETİK & BAKIM FELSEFEMİZ</span>
-                <h2>Saçlarda<br><span style="color:var(--color-champagne)">Kusursuz Dönüşüm</span></h2>
-                <p style="color: rgba(255, 255, 255, 0.75); margin-top: 25px; font-size: 1.05rem; max-width: 400px; line-height: 1.8; font-weight: 300;">
-                    Global laboratuvarların en gelişmiş saç bakım teknolojilerini salonunuzun sanatıyla buluşturuyoruz. Her dokunuşta profesyonel mükemmellik.
-                </p>
-                <div style="margin-top:40px;">
-                    <a href="products.html" class="btn btn-champagne-outline"
-                        style="display: inline-flex; align-items: center; gap: 10px;">
-                        KOLEKSİYONU KEŞFET <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
+    <!-- Single-stage product showcase -->
+    <section id="cosmetic-rituals" class="ritual-showcase" aria-labelledby="ritual-title">
+        <div class="ritual-stage">
+            <div class="ritual-backgrounds" aria-hidden="true">
+                <div class="ritual-background ritual-background--bond is-active"></div>
+                <div class="ritual-background ritual-background--reishi"></div>
+                <div class="ritual-background ritual-background--micellar"></div>
             </div>
 
-            <!-- Right Side (Scrollable Panels) -->
-            <div class="sticky-right">
-                <!-- Step 01 -->
-                <a href="product-detail.html?id=p1769894358759301" class="luxury-panel collection-card visible">
-                    <!-- Left Column: Text Content (~58%) -->
-                    <div class="card-text-col">
-                        <span class="step-num">01</span>
-                        <div class="panel-badge">BOND REPAIR TEKNOLOJİSİ</div>
-                        <h3>Kök Hücre & Bağ Onarımı</h3>
-                        <p>Saç tellerindeki keratin bağlarını hücresel düzeyde onaran özel fiber molekülleri ile en yıpranmış ve işlem görmüş saçları bile kökten uca yeniden yapılandırır, salonunuzda anında canlılık ve direnç kazandırırız.</p>
-                        <div class="panel-tags">
-                            <span><i class="fa-solid fa-dna text-copper"></i> Stem Cell Kompleks</span>
-                            <span><i class="fa-solid fa-wand-magic-sparkles text-copper"></i> Derinlemesine Onarım</span>
-                        </div>
-                        <div class="card-cta-hint">
-                            <span>Ürün Detayını İncele</span> <i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
+            <div class="ritual-stories">
+                <article class="ritual-story is-active" data-ritual="0">
+                    <span class="ritual-kicker">Bond Repair Teknolojisi</span>
+                    <h2 id="ritual-title">Kök Hücre &<br>Bağ Onarımı</h2>
+                    <p>Keratin bağlarını hücresel düzeyde onarır; yıpranmış saçlara kökten uca direnç ve canlılık kazandırır.</p>
+                    <a href="product-detail.html?id=p1769894358759301" class="ritual-link">Ürünü incele <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
 
-                    <!-- Right Column: Overflowing 3D/PNG Visual (~40%) -->
-                    <div class="card-visual-col">
-                        <div class="visual-aura aura-amber"></div>
-                        <img loading="lazy" decoding="async"  src="assets/images/kokHucre.webp" alt="Kök Hücre Serum" class="pop-out-img">
-                    </div>
-                </a>
+                <article class="ritual-story" data-ritual="1" aria-hidden="true">
+                    <span class="ritual-kicker">Renk & UV Koruması</span>
+                    <h3>Reishi Kalkanı &<br>Renk Sabitleme</h3>
+                    <p>Reishi özü, ipek proteini ve gelişmiş UV filtreleriyle rengi korur; uzun süreli salon ışıltısı sunar.</p>
+                    <a href="product-detail.html?id=p1769889265501572" class="ritual-link" tabindex="-1">Ürünü incele <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
 
-                <!-- Step 02 (Reishi Mask) -->
-                <a href="product-detail.html?id=p1769889265501572" class="luxury-panel collection-card visible">
-                    <!-- Left Column: Text Content (~58%) -->
-                    <div class="card-text-col">
-                        <span class="step-num">02</span>
-                        <div class="panel-badge">RENK & UV KORUMASI</div>
-                        <h3>Reishi Kalkanı & Renk Sabitleme</h3>
-                        <p>Aktif Reishi mantarı özü, ipek proteini ve gelişmiş UV filtreleri sayesinde boya pigmentlerini saç tellerine hapsederiz. Renk solmalarını ve ton farklılıklarını engelleyerek uzun süreli, göz alıcı bir salon ışıltısı sunarız.</p>
-                        <div class="panel-tags">
-                            <span><i class="fa-solid fa-shield-halved text-copper"></i> UV & Isı Kalkanı</span>
-                            <span><i class="fa-solid fa-gem text-copper"></i> Maksimum Parlaklık</span>
-                        </div>
-                        <div class="card-cta-hint">
-                            <span>Ürün Detayını İncele</span> <i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
+                <article class="ritual-story" data-ritual="2" aria-hidden="true">
+                    <span class="ritual-kicker">Micellar & Hyalüronik Denge</span>
+                    <h3>Niche Micellar<br>Hydra Balance</h3>
+                    <p>Micellar arındırma ve hyalüronik nem desteğiyle saçı ağırlaştırmadan esneklik ve parlaklık sağlar.</p>
+                    <a href="product-detail.html?id=p1769893802914772" class="ritual-link" tabindex="-1">Ürünü incele <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+            </div>
 
-                    <!-- Right Column: Overflowing 3D/PNG Visual (~40%) -->
-                    <div class="card-visual-col">
-                        <div class="visual-aura aura-purple"></div>
-                        <img loading="lazy" decoding="async"  src="assets/images/reisheMaske.webp" alt="Reishi Renk Koruyucu Maske" class="pop-out-img img-mask">
-                    </div>
-                </a>
-
-                <!-- Step 03 -->
-                <a href="product-detail.html?id=p1769893802914772" class="luxury-panel collection-card visible">
-                    <!-- Left Column: Text Content (~58%) -->
-                    <div class="card-text-col">
-                        <span class="step-num">03</span>
-                        <div class="panel-badge">MICELLAR & HYALÜRONİK DENGE</div>
-                        <h3>Niche Micellar Hydra Balance Şampuan</h3>
-                        <p>Micellar teknolojisi ile saç ve saç derisindeki kiri bir mıknatıs etkisiyle uzaklaştırırız. Hyalüronik asit, Panthenol ve İpek proteini ile saçı ağırlaştırmadan optimum nem, elastikiyet ve göz alıcı bir parlaklık kazandırırız.</p>
-                        <div class="panel-tags">
-                            <span><i class="fa-solid fa-magnet text-copper"></i> Micellar Arındırma</span>
-                            <span><i class="fa-solid fa-droplet text-copper"></i> Hyalüronik Nem</span>
-                        </div>
-                        <div class="card-cta-hint">
-                            <span>Ürün Detayını İncele</span> <i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-
-                    <!-- Right Column: Overflowing 3D/PNG Visual (~40%) -->
-                    <div class="card-visual-col">
-                        <div class="visual-aura aura-gold"></div>
-                        <img loading="lazy" decoding="async"  src="assets/images/shampoo.webp" alt="Morfose Niche Hydra Balance Micellar Şampuan" class="pop-out-img">
-                    </div>
-                </a>
+            <div class="ritual-progress" aria-label="Ürün sahnesi ilerlemesi">
+                <span class="ritual-progress-current">01</span>
+                <span>/ 03</span>
+                <i aria-hidden="true"></i>
             </div>
         </div>
     </section>
 
-    <!-- 3D Ring Carousel (Studio Projects) -->
-    <section id="studio" class="carousel-3d-section">
-        <div class="container" style="max-width:1200px; margin:0 auto; padding:0 20px;">
-            <div class="section-header">
-                <span class="label">STUDIO PROJELERİMİZ</span>
-                <h2>3B Tasarım Vizyonu</h2>
+    <!-- Image Stream (Studio Projects) -->
+    <section id="studio" class="image-stream-section" aria-labelledby="image-stream-title">
+        <div class="image-stream-scene" role="region" aria-label="Studio proje galerisi">
+            <div class="image-stream-rails" id="imageStreamRails"></div>
+        </div>
+
+        <div class="image-stream-shade" aria-hidden="true"></div>
+
+        <div class="image-stream-content">
+            <div class="image-stream-heading">
+                <span class="image-stream-label">STUDIO PROJELERİMİZ</span>
+                <h2 id="image-stream-title">Vizyonunuz,<br><span>mekânın merkezinde.</span></h2>
             </div>
 
-            <div class="carousel-3d-container">
-                <!-- Main Scene -->
-                <div class="carousel-3d-scene" id="carousel3dScene" role="region" aria-label="Salon tasarımı projeleri">
-                    <div class="carousel-3d-ring" id="carousel3dRing">
-                        <div class="carousel-3d-item is-active" data-name="Modern Loft Salon Tasarımı" data-sub="İstanbul, Maslak">
-                            <img loading="lazy" decoding="async"  src="assets/images/salon1.webp" alt="Modern Loft">
-                        </div>
-                        <div class="carousel-3d-item" data-name="Bakır Esintisi & VIP Lounge" data-sub="İzmir, Alsancak">
-                            <img loading="lazy" decoding="async"  src="assets/images/salon2.webp" alt="Bakır Esintisi">
-                        </div>
-                        <div class="carousel-3d-item" data-name="Minimalist Gold Elegance" data-sub="Bodrum, Yalıkavak">
-                            <img loading="lazy" decoding="async"  src="assets/images/salon3.jpg" alt="Minimalist Gold">
-                        </div>
-                        <div class="carousel-3d-item" data-name="VIP Studio & Akademi Merkezi" data-sub="Ankara, Çankaya">
-                            <img loading="lazy" decoding="async"  src="assets/images/salon4.webp" alt="VIP Studio">
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Navigation Controls -->
-            <div class="carousel-controls">
-                <button class="carousel-btn" id="carousel3dPrev" aria-label="Önceki Proje"><i class="fa-solid fa-chevron-left"></i></button>
-                <button class="carousel-btn" id="carousel3dNext" aria-label="Sonraki Proje"><i class="fa-solid fa-chevron-right"></i></button>
+            <div class="image-stream-footer">
+                <p>Hayalinizdeki salonu; planlama, uygulama ve profesyonel dokunuşlarla yaşayan bir deneyime dönüştürüyoruz.</p>
+                <a href="studio.html" class="image-stream-link">
+                    Projeleri keşfet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
             </div>
         </div>
     </section>
@@ -455,7 +365,7 @@
                 <!-- Updated Image for Styling to match others style if needed, keeping placeholder -->
                 <div class="product-card">
                     <div class="p-image">
-                        <img loading="lazy" decoding="async"  src="assets/images/cat-styling-v2.webp" alt="Şekillendirme">
+                        <img loading="lazy" decoding="async" src="assets/images/cat-styling-natural-v3.jpg" alt="Aydınlık bir salonda saçı fönle şekillendiren profesyonel kuaför">
                     </div>
                     <div class="p-info">
                         <h3>Şekillendirme</h3>
@@ -465,7 +375,7 @@
                 </div>
                 <div class="product-card">
                     <div class="p-image">
-                        <img loading="lazy" decoding="async"  src="assets/images/cat-tech.webp" alt="Teknik Ekipman">
+                        <img loading="lazy" decoding="async" src="assets/images/cat-tech-natural-v2.jpg" alt="Doğal gün ışığında profesyonel kuaför koltuğu ve salon ekipmanları">
                     </div>
                     <div class="p-info">
                         <h3>Demirbaş & Teknik</h3>
@@ -562,11 +472,15 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="hero-slider.js?v=2"></script>
-    <script src="carousel-3d.js?v=4"></script>
+    <script src="assets/js/gsap.min.js?v=3.15.0"></script>
+    <script src="assets/js/ScrollTrigger.min.js?v=3.15.0"></script>
+    <script src="hero-slider.js?v=4"></script>
+    <script src="image-stream.js?v=5"></script>
     <script src="cursor.js?v=2"></script>
-    <script src="data/products_db.js?v=4"></script>
-    <script src="main.js?v=20"></script>
+    <script src="data/products_db.js?v=5"></script>
+    <script src="main.js?v=25"></script>
+    <script src="manifesto.js?v=1"></script>
     <script src="privacy-modal.js?v=2"></script>
+    <script src="product-showcase.js?v=11"></script>
 </body>
 </html>

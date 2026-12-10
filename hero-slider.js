@@ -15,8 +15,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const slideDuration = 6000; // 6 seconds per slide
     let isTransitioning = false;
 
+    const mobileMedia = window.matchMedia('(max-width: 768px)');
+
+    function ensureSlideBackground(slide, force = false) {
+        const background = slide?.querySelector('.hero-slide-bg');
+        if (!background) return;
+
+        const source = mobileMedia.matches
+            ? background.dataset.mobileBg
+            : background.dataset.bg;
+
+        if (!source || (!force && background.dataset.loadedSource === source)) return;
+
+        background.style.backgroundImage = `url('${source}')`;
+        background.dataset.loadedSource = source;
+    }
+
     function showSlide(index) {
-        if (index === currentSlide && slides[currentSlide].classList.contains('active')) return;
+        const targetIndex = (index + slides.length) % slides.length;
+        ensureSlideBackground(slides[targetIndex]);
+        if (targetIndex === currentSlide && slides[currentSlide].classList.contains('active')) return;
         
         // Remove active from all
         slides.forEach((slide, i) => {
@@ -26,13 +44,19 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        currentSlide = (index + slides.length) % slides.length;
+        currentSlide = targetIndex;
 
         // Activate current
         slides[currentSlide].classList.add('active');
         if (dots[currentSlide]) {
             dots[currentSlide].classList.add('active');
         }
+
+        // Prepare the next visual after the active slide is visible, without
+        // forcing every campaign image into the first page load.
+        window.setTimeout(() => {
+            ensureSlideBackground(slides[(currentSlide + 1) % slides.length]);
+        }, 1200);
     }
 
     function nextSlide() {
@@ -44,6 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function startAutoPlay() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (autoPlayInterval) clearInterval(autoPlayInterval);
         autoPlayInterval = setInterval(nextSlide, slideDuration);
     }
@@ -77,8 +102,32 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Pause auto-play when user hovers over controls or dots
+    // Native-feeling horizontal swipe without changing the desktop controls.
     const heroSliderContainer = document.querySelector('.hero-slider-container');
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    heroSliderContainer?.addEventListener('touchstart', (event) => {
+        const touch = event.changedTouches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+        stopAutoPlay();
+    }, { passive: true });
+
+    heroSliderContainer?.addEventListener('touchend', (event) => {
+        const touch = event.changedTouches[0];
+        const deltaX = touch.clientX - touchStartX;
+        const deltaY = touch.clientY - touchStartY;
+
+        if (mobileMedia.matches && Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY)) {
+            if (deltaX < 0) nextSlide();
+            else prevSlide();
+        }
+
+        startAutoPlay();
+    }, { passive: true });
+
+    // Pause auto-play when user hovers over controls or dots
     if (heroSliderContainer) {
         const controls = heroSliderContainer.querySelectorAll('.hero-slider-arrows, .hero-slider-nav, .btn');
         controls.forEach(ctrl => {
@@ -88,6 +137,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Initialize first slide and start auto-play
+    ensureSlideBackground(slides[0]);
+    window.setTimeout(() => ensureSlideBackground(slides[1]), 1200);
     showSlide(0);
     startAutoPlay();
+
+    mobileMedia.addEventListener('change', () => {
+        slides.forEach((slide) => ensureSlideBackground(slide, true));
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopAutoPlay();
+        else startAutoPlay();
+    });
 });

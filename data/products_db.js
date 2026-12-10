@@ -98,7 +98,7 @@ window.PRODUCT_DATA = [
     {
         "id": "p1769889265501572",
         "name": "Morfose Niche Renk Koruyucu Reishi Saç Maskesi",
-        "category": "hair-dye",
+        "category": "mask",
         "brand": "Morfose",
         "image": "assets/images/products/product_p1769889265501572.png",
         "description": "Morfose Niche Renk Koruyucu Reishi Saç Maskesi, Reishi teknolojisi sayesinde saç tellerine hızla nüfuz ederek boyanın saçta daha uzun süre kalmasına yardımcı olur. İdeal pH değeri, renk pigmentlerinin saç tellerine hapsolmasını destekler.\n\nFormülündeki UV filtresi ve keratin proteini, saçları güneş ışınları ve dış etkenlerden korumaya ve etkili bakım sağlamaya katkıda bulunur. Aktif Reishi mantar özü ve ipek proteini, saçın renk ve ışıltısını korumaya yardımcı olur. Boyalı saçlar için özel olarak geliştirilmiştir."
@@ -106,7 +106,7 @@ window.PRODUCT_DATA = [
     {
         "id": "p1769889535096908",
         "name": "Ossion Oje Kurutucu",
-        "category": "care",
+        "category": "salon-beauty",
         "brand": "Morfose",
         "image": "assets/images/products/product_p1769889535096908.png",
         "description": "Ossion Oje Kurutucu tırnakları ve tırnak derisini güçlendirmeye yardımcı olacak şekilde özel olarak formüle edilmiştir. Ojeyi kısa süre içinde kurutarak zaman kaybını azaltır.\n\nOjenin akmasını ve etrafa bulaşmasını engeller. Parlaklık kazandırır ve tırnaklarınıza ekstra koruma sağlamayı hedefler."
@@ -122,7 +122,7 @@ window.PRODUCT_DATA = [
     {
         "id": "p1769893994487977",
         "name": "Morfose Niche Renk Koruyucu Reishi Saç Kremi",
-        "category": "hair-dye",
+        "category": "conditioner",
         "brand": "Morfose",
         "image": "assets/images/products/product_p1769893994487977.png",
         "description": "Reishi teknolojisi, saç renginin sabitlenmesine yardımcı olurken renk solması ve ton farklılıkları gibi sorunlarla mücadele etmeyi destekler. İdeal pH değeri ile renk pigmentlerinin saç tellerine hapsolmasına katkı sağlar.\n\nFormülündeki UV filtresi ve keratin proteini, saçları güneş ışınları ve dış etkenlerden korumaya yardımcı olurken etkili bakım sunar. Saçın kolay taranmasını destekler ve ipeksi bir görünüm kazandırır. Boyalı saçlar için özel olarak geliştirilmiştir."
@@ -226,7 +226,7 @@ window.PRODUCT_DATA = [
     {
         "id": "p1769894665273046",
         "name": "Morfose 10 Kontrast Kızıl Seri",
-        "category": "care",
+        "category": "hair-dye",
         "brand": "Morfose",
         "image": "assets/images/products/product_p1769894665273046.png",
         "description": "Morfose 10 Kontrast Kırmızı Seri, içeriğindeki Japon Kamelyası, Makademya, Argan, Tatlı Badem, Çöl Hurması Tohumu, Zeytinyağı, Avokado Yağı, Brezilya Fıstığı Yağı ile saçları besler, parlak ve yumuşak bir görünüm kazandırmaya yardımcı olur. Direkt uygulama ile boyalı ve doğal saç üzerinde yansıma kontrast kızıllar ve kızıl tonları elde etmenize olanak sağlayan kalıcı bir boya çeşididir.\n\nSaç yüzeyine kusursuz şekilde temas eden renk pigmentleri boya sonrası bile rengin kalıcılık süresinin uzamasını destekler. Kontrast renkler her türlü paketleme işlemlerinde kolay ve hızlıca kullanılabilir. %100 beyaz kapamaya yardımcı olur."
@@ -266,7 +266,7 @@ window.PRODUCT_DATA = [
     {
         "id": "p1769895157956919",
         "name": "Morfose İki Fazlı Süt & Bal Kondisyoner",
-        "category": "care",
+        "category": "conditioner",
         "brand": "Morfose",
         "image": "assets/images/products/product_p1769895157956919.png",
         "description": "Bal, içerdiği doğal vitaminler, mineraller ve antioksidanlarla saç tellerinin yapısını güçlendirmeye destek olur. Süt ise saçın derinlemesine nemlenmesine katkıda bulunarak kuruluğu önlemeye yardımcı olur.\n\nMorfose İki Fazlı Süt & Bal Kondisyoner, saçı beslemeye ve onarımına destek sağlar. Isı ve çevresel faktörlere karşı saç yapısını korumaya yardımcı olur."
@@ -282,7 +282,7 @@ window.PRODUCT_DATA = [
     {
         "id": "p1769895736479571",
         "name": "Morfose Hızlı Beyaz Kapatıcı Natural Siyah Şampuan",
-        "category": "shampoo",
+        "category": "men-hair-care",
         "brand": "Morfose",
         "image": "assets/images/products/product_p1769895736479571.png",
         "description": "Saçlarınızı derinlemesine temizlerken, beyazlarınızı %100 kapatmaya yardımcı olur. Pratik ve güvenli saç boyama şampuanıdır. Saç, sakal ve bıyık boyama için sadece 8 dakika yeterlidir.\n\nKolay kullanım sağlar. Doğal görünüm kazandırır. Argan yağı saçı besler. Keratin hasarlı saçları onarır. Kolajen saçı besler ve güçlendirir."
@@ -306,7 +306,7 @@ window.PRODUCT_DATA = [
     {
         "id": "pe848b7b9ffff",
         "name": "Morfose Milk Therapy İki Fazlı Kondisyoner",
-        "category": "care",
+        "category": "conditioner",
         "brand": "Morfose",
         "image": "assets/images/products/product_pe848b7b9ffff.png",
         "description": "Morfose Milk Therapy İki Fazlı Kondisyoner, sıcak, güneş, deniz ve çevresel faktörlere karşı saçları korumaya yardımcı olur. Özel formülündeki Süt Proteini ve 12 farklı Amino Asit, saçların ihtiyaç duyduğu bakımı sağlamaya destek olur. Amino Asitler, sıcak işlem öncesi ve sırasında saç uçlarını içeriden dışa korumaya katkıda bulunur.\n\nSüt Proteini, saçın nem kaybını önlemeye yardımcı olur. Çift fazlı formül, saç tellerini koruma kalkanı gibi sararak saçın şekillendirilmesini kolaylaştırır. Canlı ve hoş kokusuyla saçlara bakım ve enerji kazandırmaya destek olur. Tüm saç tipleri için uygundur; yıpranmış ve kuru saçlar için idealdir."
@@ -346,7 +346,7 @@ window.PRODUCT_DATA = [
     {
         "id": "pf307ea616752",
         "name": "Morfose Niche Reishi Renk Koruyucu Şampuan",
-        "category": "hair-dye",
+        "category": "shampoo",
         "brand": "Morfose",
         "image": "assets/images/products/product_pf307ea616752.png",
         "description": "Reishi teknolojisi sayesinde saç rengini sabitlemeyi hedeflerken renk solması, ton farklılıkları gibi problemlerle savaşmaya yardımcı olur. Sahip olduğu ideal pH ile renk pigmentlerini saç tellerinin içerisine hapseder. Formülündeki UV filtresi ve keratin proteini saçları güneş ışınları ve dış etkenlerden korur, saça etkili bir şekilde bakım yapılmasını destekler.\n\nSaçta kolay taranma sağlar, ipeksi bir görünüm kazanmaya yardımcı olur. Aktif Reishi mantarı özü ve ipek proteini saça etkili şekilde penetre olarak saç tellerine ekstra parlaklık ve canlılığı destekler. Boyalı saçların kullanımına uygundur."
@@ -354,7 +354,7 @@ window.PRODUCT_DATA = [
     {
         "id": "p07031100a9af",
         "name": "Morfose İki Fazlı Kinoa & Kenevir Kondisyoner",
-        "category": "care",
+        "category": "conditioner",
         "brand": "Morfose",
         "image": "assets/images/products/product_p07031100a9af.png",
         "description": "Zengin bir mineral kaynağı olan Kinoa Özleri saç ve saç derisindeki nemin tutulmasına yardımcı olur. Saç derisi onarımı sağlayarak kepek oluşumunun önlenmesini destekler.\n\nFormülündeki Kenevir Tohumu Ekstraktı ile saç derisini besler. Saçın daha sağlıklı ve parlak uzamasını destekler. Isı ve çevresel faktörlere karşı saç yapısının korunmasını sağlar."
@@ -458,7 +458,7 @@ window.PRODUCT_DATA = [
     {
         "id": "p3c9e4e88293a",
         "name": "X Pro Harmony Magic Argan Hair Serum Nemlendirici Saç Serumu",
-        "category": "care-oil",
+        "category": "serum",
         "brand": "X Pro Harmony",
         "image": "assets/images/products/product_p3c9e4e88293a.webp",
         "description": "X Pro Harmony Magic Argan Hair Serum, içeriğindeki argan yağı ile saçı derinlemesine besleyerek nemlendiren ve onaran özel bir bakım serumudur. Kuru ve yıpranmış saçlar için geliştirilmiş formülü sayesinde saçın doğal parlaklığını artırır, elektriklenmeyi önlemeye yardımcı olur ve pürüzsüz bir görünüm kazandırır.\n\nHafif yapısı sayesinde saçta yağlı bir his bırakmadan hızlıca emilir ve saç tellerini güçlendirerek kırılmaları azaltır. Tüm saç tipleri için uygun olan bu serum, düzenli kullanımda daha sağlıklı, canlı ve güçlü saçlara kavuşmanıza yardımcı olur.\n\nKullanım: Temiz ve nemli saça birkaç damla uygulayın. Saç uçlarına ve yıpranmış bölgelere nazikçe dağıtın. Durulama gerektirmez. Günlük olarak veya ihtiyaç duyulduğunda kullanılabilir."
@@ -754,7 +754,7 @@ window.PRODUCT_DATA = [
     {
         "id": "p6558cf2b8537",
         "name": "Vasso Professional S.O.S Treatment Fiber Fortify",
-        "category": "men-hair-care",
+        "category": "care",
         "brand": "Vasso",
         "image": "assets/images/products/product_p6558cf2b8537.png",
         "description": "Sprey ile saçlar daha dolgun ve dirençli hale gelir.\n\nMoleküler düzeyde çalışarak dış faktörler nedeniyle zarar gören saçın hasarlı bağlarına etki eder.\n\nKoparak dökülmeleri durdurur .\n\nMoleküler düzeyde çalışan Keratin, zarar görmüş hasarlı saç bağlarına etki eder.\n\nKopmaları durdurur\n\nBu benzersiz bakım ürünü, bağları yeniden yapılandırır ve saçı onararak dış etkilere ve hasarlara karşı korumaya yardımcı olur."
@@ -770,7 +770,7 @@ window.PRODUCT_DATA = [
     {
         "id": "p07530086c5a6",
         "name": "Vasso Professional S.O.S. Treatment Regeneration BB Cream",
-        "category": "men-hair-care",
+        "category": "care",
         "brand": "Vasso",
         "image": "assets/images/products/product_p07530086c5a6.png",
         "description": "Aşırı işlem görmüş, yıpranmış ve canlılığını kaybetmiş saçlar için özel olarak geliştirilen Vasso Professional S.O.S. Treatment Regeneration BB Cream, saç yapısını kökten uca yeniden yapılandırmak için tasarlanmış acil bakım kremidir.\n\nZenginleştirilmiş Keratin Infusion (Keratin Takviyesi) ve Caviar Extract (Havyar Özü) içeriği sayesinde, saç teline hızlıca nüfuz eder. Hidrolize keratin yıpranmış bağları onararak saça direncini yeniden kazandırırken, havyar özünün zengin besleyici özellikleri saça ipeksi bir yumuşaklık, doğal parlaklık ve pürüzsüz bir görünüm kazandırır."
@@ -866,7 +866,7 @@ window.PRODUCT_DATA = [
     {
         "id": "p064b4be9bcea",
         "name": "Eyüp Sabri Tuncer Gizli Bahçe Bahar Tazeliği Oda Spreyi",
-        "category": "styling-spray",
+        "category": "salon-beauty",
         "brand": "Eyüp Sabri Tuncer",
         "image": "assets/images/products/product_p064b4be9bcea.webp",
         "description": "yaşam alanlarınıza baharın ferahlatıcı ve canlandırıcı atmosferini taşımak için özel olarak tasarlanmıştır. Çiçeksi notalarıyla ortamdaki kötü kokuları hızla nötralize eder, evinizde veya ofisinizde uzun süre kalıcı, ferah bir koku bırakır. Ergonomik sprey başlığı sayesinde kolay ve pratik bir kullanım sunan bu ürün, vegan sertifikalı formülüyle de doğaya ve canlılara saygılı bir iklim yaratır. Perde, kumaş yüzeyler ve tüm odalarda güvenle tercih edebileceğiniz bu oda spreyi ile günün her anında taze ve ferah bir ortamın keyfini çıkarabilirsiniz."
@@ -1026,7 +1026,7 @@ window.PRODUCT_DATA = [
     {
         "id": "pb6af8f46c42e",
         "name": "Smoothly Premium Series Silver Profesyonel Konserve Ağda- Smoothly",
-        "category": "skin-care",
+        "category": "salon-beauty",
         "brand": "Smoothly",
         "image": "assets/images/products/product_pb6af8f46c42e.png",
         "description": "etkili ve pürüzsüz bir tüy alma deneyimi sunmak üzere profesyonel kullanım için geliştirilmiş yüksek kaliteli bir depilasyon ağdasıdır. Özel Silver (Gümüş) serisi formülü sayesinde tüyleri kökünden kavrayarak uzun süreli ipeksi bir yumuşaklık sağlar.\n\nSir ağda ısıtıcı makinelerle uyumlu 800 ml'lik pratik konserve ambalajı, hem güzellik salonlarında hem de evde konforlu ve ekonomik bir kullanım imkanı sunar. Cilde tam tutunarak en kısa tüylerde bile yüksek performans gösteren bu ürün, ciltte pürüzsüz ve bakımlı bir his bırakmak için idealdir."
@@ -1034,7 +1034,7 @@ window.PRODUCT_DATA = [
     {
         "id": "pbbaf0f6d3183",
         "name": "Nish Man 04 Pro-Styling Hair Spray (Extra Strong Hold)",
-        "category": "styling-spray",
+        "category": "men-hair-care",
         "brand": "Nish Man",
         "image": "assets/images/products/product_pbbaf0f6d3183.png",
         "description": "erkek saç şekillendirme için profesyonel kalitede geliştirilmiş, yüksek tutuculuğa sahip bir saç spreyidir. \"Extra Strong Hold\" (Ekstra Güçlü Tutuş) formülü sayesinde verdiğiniz şekli gün boyu bozmadan sabit tutar ve gün boyu neme karşı dayanıklılık (All Day Humidity Resistance) sağlar.\n\nSaçta ağırlık veya sert bir kalıntı bırakmayan \"Touchable Feel\" dokusuyla doğal bir görünüm sunarken, stilinizi rüzgar ve nem gibi dış etkenlere karşı korur. Hem profesyonel kuaför/berber salonlarında hem de günlük kullanımda pratik uygulama sağlayan 400 ml'lik bu sprey, saç şeklinin uzun süre kalıcı ve hacimli kalmasını isteyenler için idealdir."
@@ -1042,7 +1042,7 @@ window.PRODUCT_DATA = [
     {
         "id": "p6c1f125a551d",
         "name": "Nish Man 05 Pro-Styling Hair Spray (Ultra Strong Hold)",
-        "category": "styling-spray",
+        "category": "men-hair-care",
         "brand": "Nish Man",
         "image": "assets/images/products/product_p6c1f125a551d.png",
         "description": "erkek saç tasarımı ve şekillendirmesinde maksimum performans arayanlar için geliştirilmiş ultra güçlü saç sabitleyici spreyidir. Serinin bu versiyonu, \"Ultra Strong Hold\" (Ultra Güçlü Tutuş) özelliği sayesinde en zorlu saç modellerini bile gün boyu bozulmadan sabitleyerek yüksek dayanıklılık sunar.\n\nGün boyu neme ve neme bağlı kabarmalara karşı koruma koruma (All Day Humidity Resistance) sağlayan özel formülü, saçta yapışkan bir his veya yapay bir sertlik bırakmadan dokunulabilir bir esneklik (\"Touchable Feel\") hissi verir. Hızlı kuruyan yapısıyla saçta kalıntı bırakmaz ve gün sonunda kolayca taranarak temizlenir. Hem profesyonel berber/kuaför salonlarında kullanım hem de günlük stil sabitleme için ideal olan 400 ml'lik bu sprey, saçlarınıza hacim, kontrol ve uzun süreli kalıcılık kazandırır."
@@ -1114,7 +1114,7 @@ window.PRODUCT_DATA = [
     {
         "id": "pb4ef0d56aa5b",
         "name": "Schwarzkopf Professional BLONDME Premium Lightener 9+",
-        "category": "care",
+        "category": "bleach",
         "brand": "Schwarzkopf",
         "image": "assets/images/products/product_pb4ef0d56aa5b.webp",
         "description": "profesyonel saç açma işlemlerinde maksimum performans sağlayan gelişmiş bir toz açıcıdır. Yenilenen özel formülü sayesinde saçta 9 tona kadar güçlü ve kontrollü açma imkanı sunarken, Advanced Neutralization teknolojisi ile istenmeyen sarı ve turuncu yansımaları etkili bir şekilde nötralize eder. Entegre Bond Enforcing (Bağ Koruma) teknolojisi, açma işlemi sırasında saç liflerindeki iç bağları koruyarak kırılmaları ve yıpranmaları en aza indirir. Yumuşak ve kremsi kıvamı (Soft & Creamy) sayesinde kolayca karışır, saça homojen biçimde uygulanır ve tüm saç açma tekniklerinde güvenli, pürüzsüz ve net sarı sonuçlar elde edilmesini sağlar."
@@ -1170,7 +1170,7 @@ window.PRODUCT_DATA = [
     {
         "id": "p8a0aedbc8e8e",
         "name": "Morfose Ossion Makyaj Sabitleyici Sprey (Make Up Fixer Spray)",
-        "category": "styling-spray",
+        "category": "salon-beauty",
         "brand": "Morfose",
         "image": "assets/images/products/product_p8a0aedbc8e8e.webp",
         "description": "makyajınızın gün boyu ilk anki tazeliğini, canlılığını ve kalıcılığını korumak üzere tasarlanmış profesyonel bir sabitleme spreyidir. İnce sis yapılı özel formülü sayesinde ciltte ağırlık veya yapışkanlık hissi bırakmadan hızla kurur; gün içinde ısı, nem veya terleme nedeniyle oluşabilecek akma, bulaşma ve parlama problemlerinin önüne geçer. Tüm cilt tiplerine uyum sağlayan bu sprey, ten ve göz makyajını kilitleyerek gün boyu pürüzsüz ve doğal bir görünüm sunar. Kullanımı için makyaj tamamlandıktan sonra kutu iyice çalkalanır, gözler ve ağız kapalı tutularak yüze yaklaşık 20 - 25 cm mesafeden eşit adımlarla püskürtülür ve kendiliğinden kurumaya bırakılır."

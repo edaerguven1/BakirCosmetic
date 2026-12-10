@@ -10,11 +10,13 @@
     const items = Array.from(document.querySelectorAll('.carousel-3d-item'));
     const btnPrev = document.getElementById('carousel3dPrev');
     const btnNext = document.getElementById('carousel3dNext');
-
     const N = items.length;
     let RADIUS = 380;
     let current = 0;
     let animating = false;
+    let hasEnteredViewport = false;
+
+    scene.classList.add('carousel-is-preparing');
 
     /* ---------- Calculate and Apply Positions ---------- */
     function applyPositions(instant) {
@@ -48,7 +50,6 @@
             item.classList.toggle('is-active', i === current);
             item.setAttribute('aria-current', i === current ? 'true' : 'false');
         });
-
     }
 
     /* ---------- Rotation Logic ---------- */
@@ -118,8 +119,45 @@
         applyPositions(true);
     }
 
+    function revealScene() {
+        applyPositions(true);
+        window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+                scene.classList.remove('carousel-is-preparing');
+                scene.classList.add('carousel-is-ready');
+            });
+        });
+    }
+
     // Start
     updateRadius();
     window.addEventListener('resize', updateRadius);
+
+    const images = items
+        .map(item => item.querySelector('img'))
+        .filter(Boolean);
+    Promise.allSettled(images.map(image => {
+        if (image.complete && image.naturalWidth > 0) return Promise.resolve();
+        if (typeof image.decode === 'function') return image.decode();
+        return new Promise(resolve => {
+            image.addEventListener('load', resolve, { once: true });
+            image.addEventListener('error', resolve, { once: true });
+        });
+    })).then(() => {
+        if (hasEnteredViewport) revealScene();
+    });
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            hasEnteredViewport = true;
+            revealScene();
+            observer.disconnect();
+        }, { rootMargin: '160px 0px', threshold: 0.05 });
+        observer.observe(scene);
+    } else {
+        hasEnteredViewport = true;
+        revealScene();
+    }
 
 })();

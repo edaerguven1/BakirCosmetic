@@ -6,18 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kataloglar | Bakır Cosmetic</title>
     <meta name="description"
-        content="En yeni ürün kataloglarımızı inceleyin ve indirin. Profesyonel kuaför ekipmanları ve kozmetik ürünleri.">
+        content="Bakır Cosmetic profesyonel ürün kataloglarını dijital olarak inceleyin ve PDF olarak indirin.">
     <link rel="stylesheet" href="assets/css/fonts.css?v=1">
     <link rel="stylesheet" href="assets/css/fontawesome.min.css?v=2">
 
 
-    <link rel="stylesheet" href="style.css?v=43">
-    <link rel="stylesheet" href="mobile.css?v=40" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="style.css?v=46">
+    <link rel="stylesheet" href="mobile.css?v=46" media="screen and (max-width: 768px)">
     <link rel="icon" type="image/png" href="assets/images/logoo2.png">
-    <link rel="stylesheet" href="assets/css/catalogs.css?v=1">
+    <link rel="stylesheet" href="assets/css/catalogs.css?v=3">
 </head>
 
-<body>
+<body class="catalog-library-page">
 
     <a class="skip-link" href="#main-content">Ana içeriğe geç</a>
 
@@ -49,115 +49,123 @@
         </nav>
     </div>
 
-    <!-- ── ANA İÇERİK ── -->
     <main id="main-content">
-    <section class="catalogs-section">
-        <div class="container">
-            <div class="section-header center-text">
-                <span class="label">DİJİTAL KÜTÜPHANE</span>
-                <h1>E-Kataloglar</h1>
-                <p>En güncel ürün koleksiyonlarımızı ve tasarım portfolyomuzu dijital olarak inceleyin.</p>
+        <section class="catalog-hero" aria-labelledby="catalog-hero-title">
+            <div class="catalog-hero-shell">
+                <div class="catalog-hero-copy">
+                    <span class="catalog-eyebrow">BAKIR COSMETIC / DİJİTAL KÜTÜPHANE</span>
+                    <h1 id="catalog-hero-title">Profesyonel dünyanın<br><em>sayfalarını keşfedin.</em></h1>
+                    <p>Markalarımızın ürün koleksiyonları ve profesyonel katalogları bir arada.</p>
+                    <a class="catalog-hero-cta" href="#catalog-archive">Katalogları keşfet <span aria-hidden="true">↓</span></a>
+                </div>
+
+                <div class="catalog-hero-scene" aria-label="Dijital katalog seçkisi">
+                    <button class="hero-book hero-book--morfose" type="button" data-open-catalog="morfose" aria-label="Morfose Ürün Kataloğunu incele">
+                        <span class="hero-book-edge" aria-hidden="true"></span>
+                        <img src="assets/catalogs/covers/morfose.jpg" alt="Morfose Ürün Kataloğu kapağı" width="1200" height="1200" fetchpriority="high">
+                    </button>
+                    <button class="hero-book hero-book--gold" type="button" data-open-catalog="gold-blocker" aria-label="Gold Blocker Ürün Kataloğunu incele">
+                        <span class="hero-book-edge" aria-hidden="true"></span>
+                        <img src="assets/catalogs/covers/gold-blocker.jpg" alt="Gold Blocker Ürün Kataloğu kapağı" width="1200" height="1697" fetchpriority="high">
+                    </button>
+                    <button class="hero-book hero-book--general" type="button" data-open-catalog="general" aria-label="Genel Ürün Kataloğunu incele">
+                        <span class="hero-book-edge" aria-hidden="true"></span>
+                        <img src="assets/catalogs/covers/bakir-genel-2025.jpg" alt="Genel Ürün Kataloğu kapağı" width="1200" height="1697" fetchpriority="high">
+                    </button>
+                    <span class="catalog-scene-index" aria-hidden="true">04 YAYIN / 01 ARŞİV</span>
+                </div>
             </div>
+        </section>
 
-            <div class="catalogs-grid">
-
-                <!-- Kart 1 -->
-                <div class="catalog-card reveal-card">
-                    <div class="catalog-spotlight"></div>
-                    <span class="catalog-badge">2025 YENİ</span>
-                    <div class="catalog-preview">
-                        <img loading="lazy" decoding="async"  src="assets/catalogs/aldimed.jpeg" alt="2025 Genel Ürün Kataloğu">
-                        <div class="catalog-hover-overlay">
-                            <span>Kataloğu İncele →</span>
-                        </div>
+        <section class="publication-archive" id="catalog-archive" aria-labelledby="archive-title">
+            <div class="catalog-archive-shell">
+                <header class="catalog-archive-heading">
+                    <div>
+                        <span class="catalog-eyebrow">YAYIN SEÇKİSİ</span>
+                        <h2 id="archive-title">Katalog <em>Arşivi</em></h2>
                     </div>
-                    <div class="catalog-info">
-                        <div>
-                            <h3 class="catalog-title">2025 Genel Ürün Kataloğu</h3>
-                            <p class="catalog-meta">Digital PDF • 6.5 MB</p>
-                        </div>
-                        <div class="catalog-actions">
+                    <p>Profesyonel ürün koleksiyonlarını markalara ait dijital kataloglardan inceleyin.</p>
+                </header>
 
-                            <a href="assets/catalogs/final katalog v2_compressed.pdf" download
-                                class="btn-elegant primary download-btn">
-                                İndir <i class="fa-solid fa-arrow-down-long"></i>
-                            </a>
-                        </div>
-                    </div>
+                <div class="catalog-discovery" id="catalog-discovery" hidden>
+                    <label>
+                        <span>Katalog ara</span>
+                        <input type="search" id="catalog-search" placeholder="Katalog veya marka adı" autocomplete="off">
+                    </label>
+                    <div class="catalog-filter-list" id="catalog-filters" aria-label="Katalog kategorileri"></div>
                 </div>
 
-                <!-- Kart 2 -->
-                <div class="catalog-card reveal-card">
-                    <div class="catalog-spotlight"></div>
-                    <div class="catalog-preview">
-                        <img loading="lazy" decoding="async"  src="assets/catalogs/morfose.jpg" alt="Morfose Ürün Kataloğu">
-                        <div class="catalog-hover-overlay">
-                            <span>Kataloğu İncele →</span>
-                        </div>
-                    </div>
-                    <div class="catalog-info">
-                        <div>
-                            <h3 class="catalog-title">Morfose Ürün Kataloğu</h3>
-                            <p class="catalog-meta">Digital PDF • 24.3 MB</p>
-                        </div>
-                        <div class="catalog-actions">
-                            <a href="assets/catalogs/Morfose_Catalog.pdf" download
-                                class="btn-elegant primary download-btn">
-                                İndir <i class="fa-solid fa-arrow-down-long"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Kart 3 -->
-                <div class="catalog-card reveal-card">
-                    <div class="catalog-spotlight"></div>
-                    <div class="catalog-preview">
-                        <img loading="lazy" decoding="async"  src="assets/catalogs/goldblocker.jpeg" alt="Gold Blocker Ürün Kataloğu">
-                        <div class="catalog-hover-overlay">
-                            <span>Kataloğu İncele →</span>
-                        </div>
-                    </div>
-                    <div class="catalog-info">
-                        <div>
-                            <h3 class="catalog-title">Gold Blocker Ürün Kataloğu</h3>
-                            <p class="catalog-meta">Digital PDF • 24.3 MB</p>
-                        </div>
-                        <div class="catalog-actions">
-                            <a href="assets/catalogs/goldblocker.pdf" download class="btn-elegant primary download-btn">
-                                İndir <i class="fa-solid fa-arrow-down-long"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Kart 4 -->
-                <div class="catalog-card reveal-card">
-                    <div class="catalog-spotlight"></div>
-                    <div class="catalog-preview">
-                        <img loading="lazy" decoding="async"  src="assets/catalogs/igoraKtg.png" alt="Igora Katalog Kapak">
-                        <div class="catalog-hover-overlay">
-                            <span>Kataloğu İncele →</span>
-                        </div>
-                    </div>
-                    <div class="catalog-info">
-                        <div>
-                            <h3 class="catalog-title">Igora Kataloğu</h3>
-                            <p class="catalog-meta">Digital PDF • PDF</p>
-                        </div>
-                        <div class="catalog-actions">
-                            <a href="assets/catalogs/igoraKatalog.pdf" download class="btn-elegant primary download-btn">
-                                İndir <i class="fa-solid fa-arrow-down-long"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
+                <div class="catalog-publication-grid" id="catalog-grid" aria-live="polite"></div>
+                <p class="catalog-empty" id="catalog-empty" hidden>Aramanızla eşleşen bir katalog bulunamadı.</p>
             </div>
-        </div>
-    </section>
-
+        </section>
     </main>
+
+    <div class="catalog-reader" id="catalog-reader" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
+        <div class="reader-scrim" data-reader-close></div>
+        <section class="reader-panel" tabindex="-1">
+            <header class="reader-topbar">
+                <div class="reader-title-block">
+                    <span id="reader-brand">DİJİTAL YAYIN</span>
+                    <h2 id="reader-title">Katalog</h2>
+                </div>
+                <div class="reader-top-actions">
+                    <a id="reader-download" href="#" download aria-label="PDF indir">PDF İNDİR <span aria-hidden="true">↓</span></a>
+                    <button type="button" id="reader-fullscreen" aria-label="Tam ekranı aç">TAM EKRAN <span aria-hidden="true">↗</span></button>
+                    <button type="button" class="reader-close" data-reader-close aria-label="Katalog okuyucusunu kapat">KAPAT <span aria-hidden="true">×</span></button>
+                </div>
+            </header>
+
+            <div class="reader-workspace">
+                <div class="reader-loading" id="reader-loading" role="status">
+                    <span></span>
+                    <p>Katalog hazırlanıyor</p>
+                    <button type="button" data-reader-close>İptal</button>
+                </div>
+
+                <div class="reader-error" id="reader-error" hidden>
+                    <strong>Katalog görüntülenemedi.</strong>
+                    <p>PDF dosyasını doğrudan açabilir veya cihazınıza indirebilirsiniz.</p>
+                    <a id="reader-fallback" href="#" target="_blank" rel="noopener">PDF'Yİ AÇ ↗</a>
+                </div>
+
+                <div class="reader-viewport" id="reader-viewport" aria-label="PDF sayfaları" tabindex="0">
+                    <div class="reader-spread" id="reader-spread">
+                        <figure class="reader-page reader-page--left" id="reader-left-page">
+                            <canvas id="reader-canvas-left"></canvas>
+                            <figcaption id="reader-left-number"></figcaption>
+                        </figure>
+                        <figure class="reader-page reader-page--right" id="reader-right-page">
+                            <canvas id="reader-canvas-right"></canvas>
+                            <figcaption id="reader-right-number"></figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <button class="reader-edge-nav reader-edge-nav--prev" id="reader-prev-edge" type="button" aria-label="Önceki sayfa">‹</button>
+                <button class="reader-edge-nav reader-edge-nav--next" id="reader-next-edge" type="button" aria-label="Sonraki sayfa">›</button>
+            </div>
+
+            <footer class="reader-bottombar">
+                <button type="button" class="reader-nav-button" id="reader-prev" aria-label="Önceki sayfa">← <span>Önceki</span></button>
+                <label class="reader-page-jump">
+                    <span class="sr-only">Sayfaya git</span>
+                    <input id="reader-page-input" type="number" min="1" value="1" inputmode="numeric">
+                    <b>/ <span id="reader-page-total">1</span></b>
+                </label>
+                <button type="button" class="reader-nav-button" id="reader-next" aria-label="Sonraki sayfa"><span>Sonraki</span> →</button>
+                <div class="reader-zoom" aria-label="Yakınlaştırma kontrolleri">
+                    <button type="button" id="reader-zoom-out" aria-label="Uzaklaştır" aria-keyshortcuts="-">−</button>
+                    <output id="reader-zoom-value" aria-live="polite" aria-label="Yakınlaştırma oranı">100%</output>
+                    <button type="button" id="reader-zoom-in" aria-label="Yakınlaştır" aria-keyshortcuts="+">+</button>
+                    <button type="button" id="reader-zoom-reset" aria-label="Sayfayı ekrana sığdır" aria-keyshortcuts="0">SIĞDIR</button>
+                </div>
+                <button type="button" class="reader-thumbs-toggle" id="reader-thumbs-toggle" aria-expanded="false" aria-controls="reader-thumbnails">SAYFALAR <span aria-hidden="true">⌃</span></button>
+            </footer>
+
+            <aside class="reader-thumbnails" id="reader-thumbnails" aria-label="Sayfa önizlemeleri" aria-hidden="true"></aside>
+        </section>
+    </div>
 
     <footer id="contact" class="footer">
         <div class="container">
@@ -203,8 +211,9 @@
     </footer>
 
     <script src="cursor.js?v=2"></script>
-    <script src="main.js?v=20"></script>
-    <script src="assets/js/catalogs.js?v=1"></script>
+    <script src="main.js?v=24"></script>
+    <script src="assets/vendor/pdfjs/pdf.min.js?v=3.11.174"></script>
+    <script src="assets/js/catalogs.js?v=3"></script>
     <script src="privacy-modal.js?v=2"></script>
 </body>
 </html>

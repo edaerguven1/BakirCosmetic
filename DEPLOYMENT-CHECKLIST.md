@@ -7,7 +7,7 @@ Son yerel denetim: **27 Eylül 2026**
 - 8 yayın sayfası masaüstü (1440×900) ve mobil (390×844) görünümde tarandı.
 - Yatay taşma, kırık görsel, yinelenen `id`, etiketsiz görünür bağlantı/düğme ve tarayıcı konsol hatası bulunmadı.
 - 147 ürünün kimliği, zorunlu alanları ve görsel dosyaları doğrulandı.
-- Ürün arama, marka filtreleri, sayfalama, mobil menü, hero slider, proje carousel'i, KVKK penceresi ve klavye odağı doğrulandı.
+- Ürün arama, marka filtreleri, sayfalama, mobil menü, hero slider, Studio görsel akışı, KVKK penceresi ve klavye odağı doğrulandı.
 - Telefon ve WhatsApp bağlantıları ile dört PDF katalog doğrulandı.
 - Düşük kontrastlı alt bilgi ve bakır düğme yazıları düzeltildi.
 - Yerel kaynaklar, sayfa içi bağlantılar, JavaScript sözdizimi ve olası gizli anahtarlar tarandı.
@@ -24,7 +24,7 @@ Son yerel denetim: **27 Eylül 2026**
 
 - `index.html`, `about.html`, `products.html`, `product-detail.html`
 - `studio.html`, `contact.html`, `catalogs.html`, `404.html`
-- `style.css`, `mobile.css`, `main.js`, `privacy-modal.js`, `cursor.js`, `hero-slider.js`, `carousel-3d.js`
+- `style.css`, `mobile.css`, `main.js`, `privacy-modal.js`, `cursor.js`, `hero-slider.js`, `image-stream.js`
 - `assets/css/`, `assets/js/`
 - `assets/`, `data/products_db.js`, `robots.txt`
 - Lisans ve proje belgeleri arşivde tutulacaksa `THIRD_PARTY_NOTICES.md`, `README.md` ve rehber dosyaları

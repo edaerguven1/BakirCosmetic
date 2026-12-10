@@ -6,13 +6,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('.header');
 
     if (header) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
+        const headerThreshold = document.body.classList.contains('collection-page') ? 8 : 50;
+        const updateHeaderState = () => header.classList.toggle('scrolled', window.scrollY > headerThreshold);
+        updateHeaderState();
+        if (document.body.classList.contains('collection-page')) {
+            requestAnimationFrame(() => header.classList.add('header-state-ready'));
+        }
+        window.addEventListener('scroll', updateHeaderState, { passive: true });
     }
 
     // --- Before / After Slider Logic ---
@@ -200,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const imgUrl = product.image || 'assets/images/product-placeholder.svg';
             const shortDesc = product.description ? (product.description.length > 65 ? product.description.substring(0, 65) + '...' : product.description) : 'Profesyonel kuaför ve bakım serisi.';
-            const catLabel = product.category ? product.category.replace('-', ' ').toUpperCase() : 'KOLEKSİYON';
+            const brandLabel = product.brand || 'BAKIR COSMETIC';
 
             card.innerHTML = `
                 <a href="product-detail.html?id=${product.id}#${product.id}" class="classic-3d-card">
@@ -210,6 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <div class="p-info-3d">
                         <div>
+                            <span class="p-cat-3d">${brandLabel}</span>
                             <h3>${product.name}</h3>
                             <p class="p-desc-3d">${shortDesc}</p>
                         </div>
@@ -427,6 +428,70 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // --- Product Detail Page Logic ---
+    const escapeDetailHtml = (value = '') => String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+
+    const categoryLabels = {
+        'hair-dye': 'Saç Boyası',
+        'bleach': 'Saç Açıcı',
+        'oxidant': 'Oksidan',
+        'spray-dye': 'Sprey Boya & Wax',
+        'styling-spray': 'Şekillendirici Sprey',
+        'foam': 'Saç Köpüğü',
+        'wax-gel': 'Wax & Jöle',
+        'shampoo': 'Şampuan',
+        'conditioner': 'Saç Kremi',
+        'mask': 'Saç Maskesi',
+        'blow-dry-water': 'Fön Suyu',
+        'dry-shampoo': 'Kuru Şampuan',
+        'care-oil': 'Bakım Yağı',
+        'tonic': 'Tonik',
+        'serum': 'Serum',
+        'protein-care': 'Protein Bakım',
+        'men-hair-care': 'Erkek Saç Bakımı',
+        'beard-care': 'Sakal Bakımı',
+        'skin-care': 'Cilt Bakımı',
+        'salon-beauty': 'Salon & Güzellik',
+        'men-hair-dye': 'Erkek Saç Boyası',
+        'perfume': 'Parfüm',
+        'lotion': 'Losyon',
+        'cleanser': 'Temizleyici',
+        'hair-accessories': 'Saç Aksesuarı',
+        'tech': 'Teknik Cihaz',
+        'furniture': 'Salon Demirbaşı'
+    };
+
+    function formatProductDescription(description = '') {
+        const paragraphs = [];
+        const bullets = [];
+
+        String(description).split(/\n+/).map(part => part.trim()).filter(Boolean).forEach(block => {
+            if (!block.includes('•')) {
+                paragraphs.push(block);
+                return;
+            }
+
+            const parts = block.split(/\s*•\s*/).map(part => part.trim()).filter(Boolean);
+            if (!block.trim().startsWith('•') && parts.length) {
+                paragraphs.push(parts.shift());
+            }
+            bullets.push(...parts);
+        });
+
+        return `
+            <div class="d-description-copy">
+                ${paragraphs.map(paragraph => `<p>${escapeDetailHtml(paragraph)}</p>`).join('')}
+                ${bullets.length ? `
+                    <ul class="d-benefit-list">
+                        ${bullets.map(item => `<li><i class="fa-solid fa-check" aria-hidden="true"></i><span>${escapeDetailHtml(item)}</span></li>`).join('')}
+                    </ul>` : ''}
+            </div>`;
+    }
+
     window.initProductDetail = async () => {
         const container = document.getElementById('product-detail-container');
         if (!container) return;
@@ -464,11 +529,33 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             document.title = `${product.name} | Bakır Cosmetic`;
+            const description = product.description || `${product.name} hakkında ürün bilgileri.`;
             const metaDescription = document.querySelector('meta[name="description"]');
             if (metaDescription) {
-                const description = product.description || `${product.name} hakkında ürün bilgileri.`;
                 metaDescription.setAttribute('content', description.slice(0, 155));
             }
+
+            const categoryLabel = categoryLabels[product.category] || 'Profesyonel Ürün';
+            const descriptionHtml = formatProductDescription(product.description);
+            let productSchema = document.getElementById('product-structured-data');
+            if (!productSchema) {
+                productSchema = document.createElement('script');
+                productSchema.type = 'application/ld+json';
+                productSchema.id = 'product-structured-data';
+                document.head.appendChild(productSchema);
+            }
+            productSchema.textContent = JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'Product',
+                name: product.name,
+                description,
+                image: product.image ? [new URL(product.image, window.location.href).href] : undefined,
+                brand: {
+                    '@type': 'Brand',
+                    name: product.brand || 'Bakır Cosmetic'
+                },
+                category: categoryLabel
+            });
 
             // Render Detail with Gallery Support
             let galleryHtml = '';
@@ -495,12 +582,26 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="d-brand">${product.brand}</span>
                     <h1 class="d-title">${product.name}</h1>
 
-                    <p class="d-desc">${product.description}</p>
+                    <div class="d-meta-row" aria-label="Ürün bilgileri">
+                        <span>${escapeDetailHtml(categoryLabel)}</span>
+                        <span>Profesyonel kullanım</span>
+                    </div>
 
-                    <div class="d-actions">
-                        <a href="https://wa.me/905321750818?text=${encodeURIComponent(`Merhaba, ${product.name} hakkında bilgi almak istiyorum.`)}" target="_blank" rel="noopener noreferrer" class="btn btn-copper">
-                            <i class="fa-brands fa-whatsapp"></i> SİPARİŞ HATTI
-                        </a>
+                    <section class="d-description" aria-labelledby="product-description-title">
+                        <h2 id="product-description-title">Ürün hakkında</h2>
+                        ${descriptionHtml}
+                    </section>
+
+                    <div class="d-order-box">
+                        <div>
+                            <strong>Fiyat ve stok bilgisi</strong>
+                            <span>Güncel bilgi ve salon siparişi için bize WhatsApp’tan ulaşın.</span>
+                        </div>
+                        <div class="d-actions">
+                            <a href="https://wa.me/905321750818?text=${encodeURIComponent(`Merhaba, ${product.name} hakkında fiyat ve stok bilgisi almak istiyorum.`)}" target="_blank" rel="noopener noreferrer" class="btn btn-copper">
+                                <i class="fa-brands fa-whatsapp"></i> FİYAT VE STOK SOR
+                            </a>
+                        </div>
                     </div>
                 </div>
             `;
@@ -638,11 +739,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Initialize page-specific product views without inline scripts.
-    if (document.getElementById('product-container')) {
+    if (document.getElementById('product-container') && !document.body.classList.contains('collection-page')) {
         window.initProductCatalog();
     }
 
-    if (document.getElementById('product-detail-container')) {
+    if (document.getElementById('product-detail-container') && !document.body.classList.contains('product-detail-page')) {
         window.initProductDetail();
     }
 
@@ -735,6 +836,43 @@ document.addEventListener('DOMContentLoaded', () => {
                     <i class="fa-solid fa-phone" aria-hidden="true"></i>
                 </a>
             </nav>`);
+    }
+
+    const mobileContactBar = document.querySelector('.mobile-contact-bar');
+    if (mobileContactBar) {
+        let previousScrollY = window.scrollY;
+        let contactBarFrame = null;
+
+        const isInsideHero = (scrollY) => {
+            const hero = document.querySelector('.hero-slider-container');
+            return hero && scrollY < hero.offsetHeight * 0.82;
+        };
+
+        mobileContactBar.classList.toggle('is-hidden', isInsideHero(window.scrollY));
+
+        window.addEventListener('scroll', () => {
+            if (contactBarFrame) return;
+
+            contactBarFrame = window.requestAnimationFrame(() => {
+                const currentScrollY = window.scrollY;
+                const delta = currentScrollY - previousScrollY;
+
+                if (isInsideHero(currentScrollY)) {
+                    mobileContactBar.classList.add('is-hidden');
+                } else if (delta < -5) {
+                    mobileContactBar.classList.remove('is-hidden');
+                } else if (delta > 7) {
+                    mobileContactBar.classList.add('is-hidden');
+                }
+
+                previousScrollY = currentScrollY;
+                contactBarFrame = null;
+            });
+        }, { passive: true });
+
+        mobileContactBar.addEventListener('focusin', () => {
+            mobileContactBar.classList.remove('is-hidden');
+        });
     }
 
 });
