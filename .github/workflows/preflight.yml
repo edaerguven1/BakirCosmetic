@@ -1,0 +1,29 @@
+name: Production preflight
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - motion-v2
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          while IFS= read -r -d '' file; do
+            node --check "$file"
+          done < <(find . -type f -name '*.js' ! -path './assets/vendor/*' ! -name '*.min.js' -print0)
+
+      - name: Run static production checks
+        run: node scripts/preflight.js

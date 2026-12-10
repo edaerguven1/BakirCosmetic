@@ -29,10 +29,11 @@ Aşağıdaki dosya ve klasörleri web kök dizinine yükleyin:
 - `style.css`, `mobile.css`, `main.js`, `privacy-modal.js`, `cursor.js`, `hero-slider.js`, `image-stream.js`
 - `assets/css/`, `assets/js/`
 - `assets/`, `data/products_db.js`, `robots.txt`
+- `.htaccess`
 
-`index.html` dosyası doğrudan `public_html` veya `httpdocs` içinde bulunmalıdır; dosyaları fazladan bir proje klasörünün içine bırakmayın.
+`index.html` ve `.htaccess` dosyaları doğrudan `public_html` veya `httpdocs` içinde bulunmalıdır; dosyaları fazladan bir proje klasörünün içine bırakmayın. Dosya yöneticisi noktayla başlayan dosyaları gizliyorsa **Gizli Dosyaları Göster** seçeneğini açın.
 
-`.git`, `.codex-backups`, `.vscode`, test dosyaları, veri hazırlama betikleri ve ham çalışma dosyalarını yüklemeyin. Tam liste için `DEPLOYMENT-CHECKLIST.md` dosyasına bakın.
+`.git`, `.github`, `scripts`, `.codex-backups`, `.vscode`, test dosyaları, veri hazırlama betikleri ve ham çalışma dosyalarını yüklemeyin. Tam liste için `DEPLOYMENT-CHECKLIST.md` dosyasına bakın.
 
 ## 4. HTTPS ve e-postayı etkinleştirin
 

@@ -2025,7 +2025,7 @@ h4,
     margin-bottom: 20px;
 }
 
-.footer-col h4 {
+.footer-col h3 {
     color: white;
     margin-bottom: 25px;
     font-size: 1rem;
@@ -3476,7 +3476,7 @@ h4,
     grid-template-columns: repeat(3, 1fr) !important;
     text-align: center !important;
 }
-.new-footer-layout .footer-col h4 {
+.new-footer-layout .footer-col h3 {
     margin-bottom: 25px !important;
     font-size: 1.1rem !important;
     font-weight: 500 !important;

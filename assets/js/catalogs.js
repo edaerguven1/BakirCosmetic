@@ -421,7 +421,18 @@
             state.pushedHistory = true;
         }
         try {
-            state.loadingTask = window.pdfjsLib.getDocument({ url: encodeURI(catalog.pdf), disableRange: false, disableStream: false, disableAutoFetch: true });
+            state.loadingTask = window.pdfjsLib.getDocument({
+                url: encodeURI(catalog.pdf),
+                disableRange: false,
+                disableStream: false,
+                disableAutoFetch: true,
+                // PDF.js 3.x enables dynamic font evaluation by default. Keeping it
+                // disabled closes CVE-2024-4367 without changing catalogue rendering.
+                isEvalSupported: false,
+                // Defence in depth for current/future PDF.js builds: catalogues never
+                // need embedded PDF JavaScript to run in the site's origin.
+                enableScripting: false
+            });
             state.pdf = await state.loadingTask.promise;
             catalog.pages = state.pdf.numPages;
             buildThumbnails();
