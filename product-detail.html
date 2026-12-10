@@ -12,12 +12,13 @@
     <link rel="stylesheet" href="assets/css/fonts.css?v=1">
     <link rel="stylesheet" href="assets/css/fontawesome.min.css?v=2">
 
-    <link rel="stylesheet" href="style.css?v=43">
-    <link rel="stylesheet" href="mobile.css?v=40" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="style.css?v=46">
+    <link rel="stylesheet" href="mobile.css?v=46" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="assets/css/product-detail.css?v=5">
     <link rel="icon" type="image/png" href="assets/images/logoo2.png">
 </head>
 
-<body>
+<body class="product-detail-page">
 
     <a class="skip-link" href="#main-content">Ana içeriğe geç</a>
 
@@ -60,22 +61,34 @@
         </nav>
     </div>
 
-    <!-- Product Detail Section -->
     <main id="main-content">
-    <section class="product-detail-section">
-        <div class="container">
-            <div class="breadcrumb">
-                <a href="products.html"><i class="fa-solid fa-arrow-left"></i> Koleksiyona Dön</a>
+        <section class="product-detail-section" aria-labelledby="product-page-title">
+            <div class="container product-detail-shell">
+                <nav class="product-breadcrumb" id="product-breadcrumb" aria-label="İçerik yolu">
+                    <a href="products.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Koleksiyona dön</a>
+                </nav>
+                <div class="detail-grid" id="product-detail-container" aria-live="polite">
+                    <div class="product-detail-loading" aria-label="Ürün bilgileri yükleniyor"></div>
+                </div>
             </div>
-
-            <div class="detail-grid" id="product-detail-container">
-                <!-- Product Details will be injected here via JS -->
-                <div class="loading-skeleton" style="width: 100%; height: 500px;"></div>
-            </div>
-        </div>
-    </section>
-
+        </section>
+        <section class="product-related-section" id="product-related-section" aria-labelledby="related-products-title" hidden></section>
     </main>
+
+    <div class="product-gallery-modal" id="product-gallery-modal" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title" hidden>
+        <div class="product-gallery-modal-inner">
+            <h2 class="sr-only" id="gallery-modal-title">Ürün görselini tam ekranda incele</h2>
+            <button class="gallery-modal-close" type="button" aria-label="Galeriyi kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <button class="gallery-modal-nav gallery-modal-prev" type="button" aria-label="Önceki görsel" hidden><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+            <div class="gallery-modal-canvas"><img alt=""></div>
+            <button class="gallery-modal-nav gallery-modal-next" type="button" aria-label="Sonraki görsel" hidden><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            <p class="gallery-modal-count" aria-live="polite"></p>
+        </div>
+    </div>
+
+    <a class="product-mobile-sticky-cta" id="product-mobile-sticky-cta" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp'tan fiyat ve stok sor" hidden>
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Fiyat ve stok sor</span>
+    </a>
 
     <!-- Footer -->
     <footer id="contact" class="footer">
@@ -122,9 +135,10 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="data/products_db.js?v=4"></script>
+    <script src="data/products_db.js?v=5"></script>
     <script src="cursor.js?v=2"></script>
-    <script src="main.js?v=20"></script>
+    <script src="main.js?v=28"></script>
+    <script src="assets/js/product-detail.js?v=4"></script>
     <script src="privacy-modal.js?v=2"></script>
 </body>
 </html>

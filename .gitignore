@@ -7,4 +7,5 @@ parsed_products.json
 __pycache__/
 *.pyc
 .codex-tools/
+tmp/
 

@@ -6,16 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>İletişim | Bakır Cosmetic</title>
     <meta name="description" content="Bakır Cosmetic mağaza adresi, telefon, WhatsApp, çalışma saatleri ve iletişim bilgileri.">
+    <link rel="preload" as="image" href="assets/images/contact-hero-atelier-v2.png" fetchpriority="high">
     <link rel="stylesheet" href="assets/css/fonts.css?v=1">
     <link rel="stylesheet" href="assets/css/fontawesome.min.css?v=2">
 
-    <link rel="stylesheet" href="style.css?v=43">
-    <link rel="stylesheet" href="mobile.css?v=40" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="style.css?v=46">
+    <link rel="stylesheet" href="mobile.css?v=46" media="screen and (max-width: 768px)">
     <link rel="icon" type="image/png" href="assets/images/logoo2.png">
-    <link rel="stylesheet" href="assets/css/contact.css?v=6">
+    <link rel="stylesheet" href="assets/css/contact.css?v=11">
 </head>
 
-<body>
+<body class="contact-page">
 
     <a class="skip-link" href="#main-content">Ana içeriğe geç</a>
 
@@ -48,118 +49,84 @@
     </div>
 
     <main id="main-content">
-    <!-- Animated Gradient Hero -->
-    <section class="gradient-hero">
-        <canvas id="hero-canvas"></canvas>
-        <div class="hero-content">
-            <span class="hero-label">İletişim</span>
-            <h1 class="hero-title">BİZE ULAŞIN</h1>
-            <div class="hero-line"></div>
-            <p class="hero-sub">Projeleriniz ve siparişleriniz için bize ulaşın</p>
-        </div>
-    </section>
-
-    <!-- ── ANA İÇERİK ── -->
-    <section class="contact-section">
-        <div class="container">
-            <div class="contact-grid">
-
-                <!-- SOL: BİLGİ + FORM -->
-                <div class="contact-left">
-
-                    <!-- İletişim bilgi kartları -->
-                    <div class="info-cards">
-
-                        <div class="info-card">
-                            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
-                            <div class="info-text">
-                                <span class="info-label">Adres</span>
-                                <h3>Ertuğrul Gazi, 330. Sk., 63300<br>Merkez / Şanlıurfa</h3>
-                            </div>
-                        </div>
-
-                        <div class="info-card">
-                            <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
-                            <div class="info-text">
-                                <span class="info-label">Telefon</span>
-                                <h3><a href="tel:+905321750818">0532 175 08 18</a></h3>
-                            </div>
-                        </div>
-
-                        <div class="info-card">
-                            <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
-                            <div class="info-text">
-                                <span class="info-label">E-Posta</span>
-                                <h3><a href="mailto:info@bakircosmetic.com">info@bakircosmetic.com</a></h3>
-                            </div>
-                        </div>
-
-                        <div class="info-card">
-                            <div class="info-icon"><i class="fa-brands fa-whatsapp"></i></div>
-                            <div class="info-text">
-                                <span class="info-label">WhatsApp</span>
-                                <h3><a href="https://wa.me/905321750818" target="_blank" rel="noopener noreferrer" aria-label="Bakır Cosmetic WhatsApp hattı">Hızlı mesaj gönder →</a></h3>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- Sosyal medya -->
-                    <div class="contact-socials">
-                        <a href="https://www.instagram.com/bakircozmetic/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Bakır Cosmetic Instagram hesabı">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="https://wa.me/905321750818" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Bakır Cosmetic WhatsApp hattı">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
-
-                    </div>
-
-                <!-- SAĞ: HARİTA + SAATLER -->
-                <div class="contact-right">
-
-                    <span class="map-label">Konumumuz</span>
-
-                    <div class="map-wrap">
-                        <iframe
-                            title="Bakır Cosmetic Şanlıurfa mağaza konumu"
-                            src="https://www.google.com/maps?q=Ertuğrul+Gazi,+330.+Sk.,+63300+Haliliye/Şanlıurfa&amp;z=16&amp;output=embed"
-                            allowfullscreen loading="eager" referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
-                        <div class="map-address">
-                            <i class="fa-solid fa-location-dot"></i>
-                            <p>Ertuğrul Gazi, 330. Sk., 63300 Merkez / Şanlıurfa</p>
-                            <a class="map-directions" href="https://www.google.com/maps/search/?api=1&amp;query=Ertuğrul+Gazi,+330.+Sk.,+63300+Haliliye/Şanlıurfa" target="_blank" rel="noopener noreferrer">Yol tarifi <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- Çalışma saatleri -->
-                    <div class="hours-grid">
-                        <div class="hour-item">
-                            <div class="hour-day">Pazartesi — Cuma</div>
-                            <div class="hour-time">08:30 — 18:30</div>
-                        </div>
-                        <div class="hour-item">
-                            <div class="hour-day">Cumartesi</div>
-                            <div class="hour-time">08:30 — 18:30</div>
-                        </div>
-                        <div class="hour-item">
-                            <div class="hour-day">Pazar</div>
-                            <div class="hour-time">Kapalı</div>
-                        </div>
-                        <div class="hour-item">
-                            <div class="hour-day">WhatsApp</div>
-                            <div class="hour-time">7 / 24</div>
-                        </div>
-                    </div>
-
+        <section class="contact-hero" aria-labelledby="contact-hero-title">
+            <div class="contact-hero-copy" data-contact-reveal>
+                <span class="contact-kicker">Bakır Cosmetic / İletişim</span>
+                <h1 id="contact-hero-title">Güzelliğin<br><em>buluşma noktası.</em></h1>
+                <p>Profesyonel ihtiyaçlarınız, siparişleriniz ve salon projeleriniz için yanınızdayız.</p>
+                <div class="contact-hero-actions">
+                    <a class="contact-action contact-action--filled" href="https://wa.me/905321750818?text=Merhaba%2C%20Bak%C4%B1r%20Cosmetic%20%C3%BCr%C3%BCn%20ve%20hizmetleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">Bizimle iletişime geçin <span aria-hidden="true">↗</span></a>
+                    <a class="contact-action" href="#visit-store">Mağazamızı ziyaret edin <span aria-hidden="true">↓</span></a>
                 </div>
-
             </div>
-        </div>
-    </section>
+            <div class="contact-hero-media" aria-label="Bakır Cosmetic dünyasından görseller">
+                <figure class="contact-hero-editorial" data-contact-image>
+                    <img src="assets/images/contact-hero-atelier-v2.png" alt="Traverten, pirinç ve bordo detaylarla tasarlanmış premium güzellik showroomu" width="1536" height="1024" fetchpriority="high" decoding="async">
+                </figure>
+                <figure class="contact-hero-store" data-contact-image>
+                    <img src="assets/images/about-store2.webp" alt="Bakır Cosmetic Şanlıurfa merkez mağazasının dış görünümü" width="1600" height="900" decoding="async">
+                    <figcaption>Şanlıurfa merkez mağaza</figcaption>
+                </figure>
+                <span class="contact-hero-index" aria-hidden="true">01 / 03</span>
+            </div>
+        </section>
 
+        <section class="contact-hub" id="visit-store" aria-labelledby="contact-hub-title">
+            <div class="contact-shell">
+                <header class="contact-hub-heading" data-contact-reveal>
+                    <div>
+                        <span class="contact-kicker">İletişim ve mağaza</span>
+                        <h2 id="contact-hub-title">Bir mesaj kadar <em>yakınız.</em></h2>
+                    </div>
+                    <p>Ürünler, profesyonel siparişler ve salon projeleri için bize doğrudan ulaşın veya Şanlıurfa mağazamızı ziyaret edin.</p>
+                </header>
+
+                <div class="contact-hub-grid">
+                    <div class="contact-hub-details" data-contact-stagger>
+                        <div class="contact-quick-links">
+                            <a href="tel:+905321750818" aria-label="Bakır Cosmetic'i 0532 175 08 18 numarasından arayın">
+                                <span><i class="fa-solid fa-phone" aria-hidden="true"></i> Telefon</span>
+                                <strong>0532 175 08 18</strong><b aria-hidden="true">↗</b>
+                            </a>
+                            <a href="mailto:info@bakircosmetic.com" aria-label="Bakır Cosmetic'e e-posta gönderin">
+                                <span><i class="fa-solid fa-envelope" aria-hidden="true"></i> E-posta</span>
+                                <strong>info@bakircosmetic.com</strong><b aria-hidden="true">↗</b>
+                            </a>
+                            <a href="https://wa.me/905321750818?text=Merhaba%2C%20Bak%C4%B1r%20Cosmetic%20%C3%BCr%C3%BCn%20ve%20hizmetleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" aria-label="Bakır Cosmetic WhatsApp hattına mesaj gönderin">
+                                <span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span>
+                                <strong>Hızlı mesaj gönder</strong><b aria-hidden="true">↗</b>
+                            </a>
+                        </div>
+
+                        <div class="contact-visit-card">
+                            <div>
+                                <span class="contact-meta-label">Mağaza adresi</span>
+                                <address>Ertuğrul Gazi, 330. Sk., 63300<br>Merkez / Şanlıurfa</address>
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=Ertuğrul+Gazi,+330.+Sk.,+63300+Haliliye/Şanlıurfa" target="_blank" rel="noopener noreferrer">Yol tarifi al <span aria-hidden="true">↗</span></a>
+                            </div>
+                            <div class="contact-compact-hours">
+                                <span class="contact-meta-label">Ziyaret saatleri</span>
+                                <dl>
+                                    <div><dt>Pzt – Cum</dt><dd>08:30 – 18:30</dd></div>
+                                    <div><dt>Cumartesi</dt><dd>08:30 – 18:30</dd></div>
+                                    <div><dt>Pazar</dt><dd>Kapalı</dd></div>
+                                </dl>
+                            </div>
+                        </div>
+
+                        <a class="contact-instagram-link" href="https://www.instagram.com/bakircozmetic/" target="_blank" rel="noopener noreferrer">
+                            <span><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</span>
+                            <strong>@bakircozmetic</strong><b aria-hidden="true">↗</b>
+                        </a>
+                    </div>
+
+                    <div class="contact-map-shell contact-map-shell--compact is-loaded" data-contact-reveal>
+                        <iframe title="Bakır Cosmetic Şanlıurfa mağaza konumu" src="https://www.google.com/maps?q=Ertuğrul+Gazi,+330.+Sk.,+63300+Haliliye/Şanlıurfa&amp;z=16&amp;output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+                <p class="contact-hours-note">Ziyaret saatleri mevcut sayfadaki bilgilere dayanır; resmî tatillerde değişiklik gösterebilir.</p>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
@@ -207,8 +174,8 @@
     </footer>
 
     <script src="cursor.js?v=2"></script>
-    <script src="main.js?v=20"></script>
-    <script src="assets/js/contact.js?v=1"></script>
+    <script src="main.js?v=24"></script>
+    <script src="assets/js/contact.js?v=2"></script>
     <script src="privacy-modal.js?v=2"></script>
 </body>
 </html>

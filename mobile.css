@@ -5,6 +5,364 @@
     margin: 10px auto !important;
     max-width: max-content !important;
 }
+
+/* ======================================================================
+   MOBILE CINEMATIC HERO + STUDIO COVERFLOW — 2026 refinement
+   Desktop rules remain untouched; this file only loads through 768px.
+   ====================================================================== */
+@media (max-width: 768px) {
+    .hero.hero-slider-container,
+    .hero-slider-container .hero-slides,
+    .hero-slider-container .hero-slide {
+        width: 100% !important;
+        height: 100svh !important;
+        min-height: 640px !important;
+    }
+
+    .hero-slider-container .hero-slide {
+        padding: 0 !important;
+        align-items: stretch !important;
+        isolation: isolate;
+        transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s !important;
+    }
+
+    .hero-slider-container .hero-slide-bg {
+        inset: -2% !important;
+        width: 104% !important;
+        height: 104% !important;
+        background-position: center !important;
+        background-size: cover !important;
+        clip-path: inset(0 100% 0 0);
+        transform: scale(1.07) translate3d(0, 1.2%, 0);
+        transition: clip-path 1.05s cubic-bezier(0.22, 1, 0.36, 1), transform 1.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        will-change: clip-path, transform;
+    }
+
+    .hero-slider-container .hero-slide.active .hero-slide-bg {
+        clip-path: inset(0 0 0 0);
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+
+    .hero-slider-container .hero-slide-overlay {
+        z-index: 2 !important;
+        background: linear-gradient(180deg, rgba(12, 10, 9, 0.12) 0%, transparent 31%, transparent 66%, rgba(12, 10, 9, 0.76) 100%) !important;
+    }
+
+    .hero-slider-container .hero-slide[data-slide="0"] .hero-slide-overlay,
+    .hero-slider-container .hero-slide[data-slide="2"] .hero-slide-overlay,
+    .hero-slider-container .hero-slide[data-slide="3"] .hero-slide-overlay {
+        background: linear-gradient(180deg, rgba(255, 250, 246, 0.08) 0%, transparent 34%, transparent 68%, rgba(245, 234, 223, 0.93) 100%) !important;
+    }
+
+    .hero-slider-container .hero-content,
+    .hero-slider-container .hero-content.content-left,
+    .hero-slider-container .hero-content.content-right {
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 4 !important;
+        display: flex !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: calc(70px + 4.5svh) clamp(18px, 5.2vw, 24px) 86px !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        text-align: left !important;
+        pointer-events: none;
+    }
+
+    .hero-slider-container .hero-brand-badge {
+        margin: 0 0 10px !important;
+        color: #e7bd89 !important;
+        font-size: clamp(0.56rem, 2.5vw, 0.66rem) !important;
+        letter-spacing: 0.18em !important;
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.24);
+    }
+
+    .hero-slider-container .hero-brand-badge::before {
+        width: 24px !important;
+        flex-basis: 24px !important;
+    }
+
+    .hero-slider-container .hero-title {
+        width: min(100%, 360px) !important;
+        margin: 0 !important;
+        color: #fffaf4 !important;
+        text-shadow: 0 2px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero-slider-container .hero-title .slide-text-line {
+        max-width: 100%;
+        font-size: clamp(2.2rem, 10.5vw, 3.05rem) !important;
+        line-height: 0.88 !important;
+        letter-spacing: -0.045em !important;
+    }
+
+    .hero-slider-container .hero-subtitle {
+        width: min(100%, 360px) !important;
+        max-width: 36ch !important;
+        margin: auto 0 14px !important;
+        padding: 0 !important;
+        color: rgba(255, 250, 244, 0.86) !important;
+        font-size: clamp(0.76rem, 3.25vw, 0.9rem) !important;
+        line-height: 1.48 !important;
+        letter-spacing: 0 !important;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.36);
+    }
+
+    .hero-slider-container .hero-actions {
+        display: flex !important;
+        width: min(100%, 360px) !important;
+        max-width: none !important;
+        margin: 0 !important;
+        flex-direction: row !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+        pointer-events: auto;
+    }
+
+    .hero-slider-container .hero-actions .btn {
+        width: auto !important;
+        min-width: 0 !important;
+        min-height: 42px !important;
+        max-width: none !important;
+        padding: 10px 13px !important;
+        flex: 1 1 0;
+        border: 1px solid rgba(245, 215, 181, 0.72) !important;
+        border-radius: 0 !important;
+        background: #171310 !important;
+        color: #f6e6d2 !important;
+        box-shadow: none !important;
+        font-size: clamp(0.56rem, 2.35vw, 0.66rem) !important;
+        letter-spacing: 0.08em !important;
+        line-height: 1.2 !important;
+    }
+
+    .hero-slider-container .hero-actions .btn:only-child {
+        flex: 0 1 auto;
+        padding-inline: 18px !important;
+    }
+
+    .hero-slider-container .hero-actions .btn-transparent {
+        background: rgba(10, 10, 10, 0.14) !important;
+        color: inherit !important;
+    }
+
+    .hero-slider-container .hero-slide[data-slide="0"] .hero-title,
+    .hero-slider-container .hero-slide[data-slide="2"] .hero-title,
+    .hero-slider-container .hero-slide[data-slide="3"] .hero-title,
+    .hero-slider-container .hero-slide[data-slide="0"] .hero-subtitle,
+    .hero-slider-container .hero-slide[data-slide="2"] .hero-subtitle,
+    .hero-slider-container .hero-slide[data-slide="3"] .hero-subtitle {
+        color: #1b1714 !important;
+        text-shadow: none !important;
+    }
+
+    .hero-slider-container .hero-slide[data-slide="0"] .hero-brand-badge,
+    .hero-slider-container .hero-slide[data-slide="2"] .hero-brand-badge,
+    .hero-slider-container .hero-slide[data-slide="3"] .hero-brand-badge {
+        color: #955a2d !important;
+        text-shadow: none !important;
+    }
+
+    .hero-slider-container .hero-slide[data-slide="0"] .hero-actions .btn,
+    .hero-slider-container .hero-slide[data-slide="2"] .hero-actions .btn,
+    .hero-slider-container .hero-slide[data-slide="3"] .hero-actions .btn {
+        border-color: rgba(43, 32, 24, 0.72) !important;
+    }
+
+    .hero-slider-container .hero-slide[data-slide="0"] .hero-actions .btn-transparent,
+    .hero-slider-container .hero-slide[data-slide="2"] .hero-actions .btn-transparent,
+    .hero-slider-container .hero-slide[data-slide="3"] .hero-actions .btn-transparent {
+        background: rgba(255, 255, 255, 0.2) !important;
+        color: #1b1714 !important;
+    }
+
+    .hero-slider-container .hero-slider-nav {
+        z-index: 8 !important;
+        left: clamp(18px, 5vw, 24px) !important;
+        bottom: 20px !important;
+    }
+
+    .hero-slider-container .hero-slider-arrows {
+        z-index: 8 !important;
+        right: clamp(18px, 5vw, 24px) !important;
+        bottom: 16px !important;
+    }
+
+    .hero-slider-container .hero-arrow {
+        border-color: rgba(247, 231, 206, 0.5) !important;
+        background: rgba(10, 10, 10, 0.52) !important;
+        backdrop-filter: none !important;
+    }
+
+    .image-stream-section.is-mobile-coverflow {
+        width: 100% !important;
+        height: max(720px, 100svh) !important;
+        min-height: 720px !important;
+        max-height: 860px !important;
+        overflow: hidden !important;
+        background: #080808 !important;
+        container-type: normal;
+    }
+
+    .is-mobile-coverflow .image-stream-shade {
+        display: none !important;
+    }
+
+    .is-mobile-coverflow .image-stream-content {
+        z-index: 3 !important;
+        display: flex !important;
+        height: 100% !important;
+        padding: 56px 20px 42px !important;
+        justify-content: space-between !important;
+        pointer-events: none;
+    }
+
+    .is-mobile-coverflow .image-stream-heading {
+        width: 100%;
+        max-width: 390px !important;
+    }
+
+    .is-mobile-coverflow .image-stream-label {
+        margin-bottom: 12px !important;
+        color: #d8b98f !important;
+        font-size: 0.58rem !important;
+        letter-spacing: 0.24em !important;
+    }
+
+    .is-mobile-coverflow .image-stream-heading h2 {
+        font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif !important;
+        font-size: clamp(2.35rem, 11.5vw, 3.3rem) !important;
+        line-height: 0.9 !important;
+        letter-spacing: -0.045em !important;
+        text-shadow: none !important;
+    }
+
+    .is-mobile-coverflow .image-stream-scene {
+        position: absolute !important;
+        inset: clamp(220px, 32svh, 285px) 0 clamp(210px, 26svh, 225px) !important;
+        z-index: 2 !important;
+        overflow: visible !important;
+        pointer-events: auto !important;
+        perspective: none !important;
+    }
+
+    .is-mobile-coverflow .mobile-coverflow-track {
+        position: relative !important;
+        inset: auto !important;
+        display: flex !important;
+        width: 100% !important;
+        height: 100% !important;
+        gap: 6px;
+        padding: 0 11vw;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        align-items: center;
+        scroll-padding-inline: 11vw;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+        touch-action: pan-x;
+        transform-style: flat !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .is-mobile-coverflow .mobile-coverflow-track::-webkit-scrollbar {
+        display: none;
+    }
+
+    .is-mobile-coverflow .image-stream-coverflow-card {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        flex: 0 0 78vw !important;
+        width: 78vw !important;
+        height: clamp(280px, 40svh, 360px) !important;
+        min-height: 0;
+        margin: 0 !important;
+        overflow: hidden !important;
+        border: 0 !important;
+        border-radius: 18px !important;
+        background: transparent !important;
+        box-shadow: 0 18px 38px rgba(0, 0, 0, 0.34) !important;
+        animation: none !important;
+        scroll-snap-align: center;
+        transform-origin: center;
+        transition: opacity 0.18s linear, filter 0.18s linear;
+        will-change: transform, opacity;
+    }
+
+    .is-mobile-coverflow .image-stream-coverflow-card img {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        border: 0 !important;
+        border-radius: inherit !important;
+        transform: none !important;
+    }
+
+    .is-mobile-coverflow .image-stream-coverflow-card.is-active {
+        opacity: 1 !important;
+    }
+
+    .is-mobile-coverflow .image-stream-footer {
+        width: min(100%, 360px) !important;
+        max-width: 360px !important;
+        pointer-events: none;
+    }
+
+    .is-mobile-coverflow .image-stream-footer p {
+        margin: 0 0 16px !important;
+        color: rgba(255, 255, 255, 0.72) !important;
+        font-size: clamp(0.78rem, 3.25vw, 0.88rem) !important;
+        line-height: 1.58 !important;
+        text-shadow: none !important;
+    }
+
+    .is-mobile-coverflow .image-stream-link {
+        min-height: 44px !important;
+        padding: 0 18px !important;
+        border-color: rgba(247, 231, 206, 0.52) !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        font-size: 0.64rem !important;
+        backdrop-filter: none !important;
+        pointer-events: auto;
+    }
+}
+
+@media (max-width: 350px) {
+    .hero-slider-container .hero-content,
+    .hero-slider-container .hero-content.content-left,
+    .hero-slider-container .hero-content.content-right {
+        padding-top: 92px !important;
+        padding-bottom: 78px !important;
+    }
+
+    .hero-slider-container .hero-title .slide-text-line {
+        font-size: clamp(2rem, 10.2vw, 2.35rem) !important;
+    }
+
+    .hero-slider-container .hero-subtitle {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .is-mobile-coverflow .image-stream-content {
+        padding-top: 46px !important;
+        padding-bottom: 34px !important;
+    }
+
+    .is-mobile-coverflow .image-stream-scene {
+        inset-block: 218px 190px !important;
+    }
+}
 .slide-text-line {
     font-size: clamp(1.2rem, 5vw, 1.5rem) !important;
     line-height: 1.2 !important;
@@ -813,22 +1171,42 @@
         font-size: 0.65rem !important;
     }
 
-    /* Project carousel scales without changing its visual language. */
-    .carousel-3d-section {
-        padding: 56px 0 44px !important;
+    /* The project stream keeps its perspective on narrow screens. */
+    .image-stream-section {
+        min-height: 570px !important;
+        height: 76vh !important;
+        max-height: 680px !important;
     }
 
-    .carousel-3d-section .section-header {
+    .image-stream-content {
+        padding: 54px 20px 40px !important;
+    }
+
+    .image-stream-label {
+        margin-bottom: 14px !important;
+        font-size: 0.58rem !important;
+        letter-spacing: 0.26em !important;
+    }
+
+    .image-stream-heading h2 {
+        font-size: clamp(2.25rem, 11vw, 3.25rem) !important;
+        line-height: 1 !important;
+    }
+
+    .image-stream-footer {
+        max-width: 340px !important;
+    }
+
+    .image-stream-footer p {
         margin-bottom: 18px !important;
-        text-align: center !important;
+        font-size: 0.82rem !important;
+        line-height: 1.6 !important;
     }
 
-    .carousel-3d-section .section-header h2 {
-        font-size: 1.9rem !important;
-    }
-
-    .carousel-3d-container {
-        height: 350px !important;
+    .image-stream-link {
+        min-height: 44px !important;
+        padding: 0 18px !important;
+        font-size: 0.66rem !important;
     }
 
     /* Homepage category cards use two columns where there is room. */
@@ -1149,38 +1527,6 @@
     text-align: center !important;
 }
 
-/* Keep the Studio carousel image and card at the same mobile height. */
-.carousel-3d-container {
-    height: 330px !important;
-    margin-top: 4px !important;
-}
-
-.carousel-3d-scene {
-    height: 100% !important;
-}
-
-.carousel-3d-ring {
-    top: 50% !important;
-}
-
-.carousel-3d-item {
-    width: 290px !important;
-    height: 290px !important;
-    margin-left: -145px !important;
-    margin-top: -145px !important;
-}
-
-.carousel-3d-item img {
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    object-fit: cover !important;
-}
-
-.carousel-controls {
-    margin-top: 8px !important;
-}
-
 /* Recompose the About page store collage for mobile screens. */
 .split-side.story-reveal.right {
     min-height: 0 !important;
@@ -1231,7 +1577,7 @@
    ====================================================================== */
 @media (max-width: 768px) {
     body {
-        padding-bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+        padding-bottom: env(safe-area-inset-bottom) !important;
     }
 
     .mobile-contact-bar {
@@ -1244,6 +1590,14 @@
         align-items: center;
         justify-content: space-between;
         pointer-events: none;
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-contact-bar.is-hidden {
+        opacity: 0;
+        transform: translateY(calc(78px + env(safe-area-inset-bottom)));
     }
 
     .mobile-contact-bar a {
@@ -1283,6 +1637,12 @@
 
     .mobile-contact-bar i {
         font-size: 1.42rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .mobile-contact-bar {
+            transition: none;
+        }
     }
 
     .hero-content p,
@@ -1367,32 +1727,79 @@
     #product-container,
     .products-grid-container {
         grid-template-columns: 1fr !important;
-        gap: 18px !important;
+        gap: 34px !important;
+    }
+
+    #product-container .product-card {
+        overflow: hidden !important;
+        border: 0 !important;
+        border-bottom: 1px solid rgba(247, 231, 206, 0.18) !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        padding-bottom: 28px !important;
+    }
+
+    #product-container .classic-3d-card {
+        padding: 0 !important;
     }
 
     #product-container .p-image-3d {
-        height: 220px !important;
+        height: clamp(240px, 76vw, 300px) !important;
+        margin-bottom: 0 !important;
+        padding: 18px !important;
+        overflow: hidden !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 2px !important;
+        background: #f4f1eb !important;
     }
 
     #product-container .img-3d-render {
-        max-height: 205px !important;
+        max-height: 250px !important;
+        filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.28)) !important;
     }
 
     #product-container .p-info-3d {
-        padding: 12px !important;
+        padding: 20px 2px 0 !important;
+        border-top: 0 !important;
+        text-align: left !important;
+    }
+
+    #product-container .p-cat-3d {
+        margin-bottom: 8px !important;
+        font-size: 0.68rem !important;
+        letter-spacing: 0.17em !important;
     }
 
     #product-container .p-info-3d h3 {
-        font-size: 1rem !important;
+        margin-bottom: 10px !important;
+        font-size: 1.08rem !important;
+        line-height: 1.32 !important;
     }
 
     #product-container .p-desc-3d {
         font-size: 0.86rem !important;
+        line-height: 1.6 !important;
+        -webkit-line-clamp: 3 !important;
+    }
+
+    #product-container .p-action {
+        justify-content: flex-start !important;
+        margin-top: 16px !important;
+        padding-top: 14px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
     }
 
     #product-container .btn-incele {
-        min-height: 44px !important;
-        font-size: 0.8rem !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        color: var(--color-champagne) !important;
+        font-size: 0.74rem !important;
+        letter-spacing: 0.14em !important;
+        box-shadow: none !important;
     }
 }
 
@@ -1486,5 +1893,458 @@
     .studio-sticky-section .collection-card .card-cta-hint {
         margin-top: 17px !important;
         font-size: 0.68rem !important;
+    }
+}
+
+/* Cosmetic rituals: premium mobile composition, natural document flow. */
+@media (max-width: 768px) {
+    #cosmetic-rituals {
+        padding: 84px 0 70px !important;
+        background: #101010 !important;
+    }
+
+    #cosmetic-rituals .sticky-wrapper {
+        display: block !important;
+        overflow: visible !important;
+    }
+
+    #cosmetic-rituals .sticky-left {
+        position: relative !important;
+        top: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 0 22px 52px !important;
+        align-items: flex-start !important;
+        text-align: left !important;
+    }
+
+    #cosmetic-rituals .sticky-left::before { display: none !important; }
+
+    #cosmetic-rituals .sticky-left .label {
+        margin-bottom: 16px !important;
+        color: #d9bd9d !important;
+        font-size: 0.62rem !important;
+        letter-spacing: 0.2em !important;
+        text-align: left !important;
+    }
+
+    #cosmetic-rituals .sticky-left h2 {
+        max-width: 8ch !important;
+        color: #f5efe8 !important;
+        font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif !important;
+        font-size: clamp(3.4rem, 15vw, 5rem) !important;
+        font-weight: 400 !important;
+        letter-spacing: -0.045em !important;
+        line-height: 0.88 !important;
+        text-align: left !important;
+    }
+
+    #cosmetic-rituals .sticky-left > p {
+        max-width: 38ch !important;
+        margin-top: 24px !important;
+        color: rgba(255, 255, 255, 0.68) !important;
+        font-size: 0.9rem !important;
+        line-height: 1.7 !important;
+        text-align: left !important;
+    }
+
+    #cosmetic-rituals .sticky-left .btn {
+        min-height: 48px !important;
+        padding: 0 18px !important;
+        border-radius: 7px !important;
+        font-size: 0.67rem !important;
+    }
+
+    #cosmetic-rituals .sticky-right {
+        display: grid !important;
+        width: 100% !important;
+        padding: 0 14px !important;
+        gap: 18px !important;
+    }
+
+    #cosmetic-rituals .luxury-panel.collection-card {
+        position: relative !important;
+        top: auto !important;
+        display: flex !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 670px !important;
+        margin: 0 !important;
+        padding: 30px 24px 22px !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+        overflow: hidden !important;
+        border: 1px solid rgba(255,255,255,0.58) !important;
+        border-radius: 24px !important;
+        background-position: 75% center !important;
+        background-size: cover !important;
+        box-shadow: 0 20px 55px rgba(0,0,0,0.34) !important;
+        text-align: left !important;
+        transform: none !important;
+    }
+
+    #cosmetic-rituals .collection-card--bond {
+        background-image:
+            linear-gradient(180deg, rgba(229,210,190,0.98) 0%, rgba(229,210,190,0.9) 54%, rgba(229,210,190,0.08) 78%),
+            url("assets/images/ritual-scene-bond-v2.jpg") !important;
+    }
+
+    #cosmetic-rituals .collection-card--reishi {
+        background-image:
+            linear-gradient(180deg, rgba(216,196,207,0.98) 0%, rgba(216,196,207,0.9) 54%, rgba(216,196,207,0.08) 78%),
+            url("assets/images/ritual-scene-reishi-v2.jpg") !important;
+        background-position: 75% center !important;
+    }
+
+    #cosmetic-rituals .collection-card--micellar {
+        background-image:
+            linear-gradient(180deg, rgba(215,215,196,0.98) 0%, rgba(215,215,196,0.9) 54%, rgba(215,215,196,0.08) 78%),
+            url("assets/images/ritual-scene-micellar-v2.jpg") !important;
+        background-position: 75% center !important;
+    }
+
+    #cosmetic-rituals .card-text-col {
+        order: 1 !important;
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        margin: 0 !important;
+        color: #171412 !important;
+        text-align: left !important;
+    }
+
+    #cosmetic-rituals .panel-badge {
+        margin-bottom: 18px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        color: #171412 !important;
+        font-size: 0.62rem !important;
+        letter-spacing: 0.1em !important;
+    }
+
+    #cosmetic-rituals .luxury-panel h3,
+    #cosmetic-rituals .card-text-col h3 {
+        max-width: 12ch !important;
+        margin: 0 0 16px !important;
+        color: #171412 !important;
+        font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif !important;
+        font-size: clamp(2.4rem, 11vw, 3.5rem) !important;
+        font-weight: 400 !important;
+        letter-spacing: -0.04em !important;
+        line-height: 0.96 !important;
+    }
+
+    #cosmetic-rituals .luxury-panel p,
+    #cosmetic-rituals .card-text-col p {
+        display: block !important;
+        max-width: 38ch !important;
+        overflow: visible !important;
+        color: rgba(23,20,18,0.72) !important;
+        font-size: 0.82rem !important;
+        line-height: 1.58 !important;
+        -webkit-box-orient: initial !important;
+        -webkit-line-clamp: unset !important;
+    }
+
+    #cosmetic-rituals .panel-tags {
+        display: grid !important;
+        justify-content: stretch !important;
+        gap: 9px !important;
+        margin-top: 20px !important;
+    }
+
+    #cosmetic-rituals .panel-tags span {
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        color: #171412 !important;
+        font-size: 0.73rem !important;
+    }
+
+    #cosmetic-rituals .panel-tags i {
+        width: 32px !important;
+        height: 32px !important;
+        border-color: rgba(23,20,18,0.5) !important;
+        color: #171412 !important;
+    }
+
+    #cosmetic-rituals .card-cta-hint {
+        display: none !important;
+    }
+
+    #cosmetic-rituals .card-visual-col {
+        order: 2 !important;
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        height: 240px !important;
+        min-height: 240px !important;
+        margin: auto 0 0 !important;
+        align-items: flex-end !important;
+    }
+
+    #cosmetic-rituals .card-visual-col,
+    #cosmetic-rituals .pop-out-img,
+    #cosmetic-rituals .img-mask {
+        display: none !important;
+    }
+
+    #cosmetic-rituals .pop-out-img,
+    #cosmetic-rituals .img-mask {
+        position: relative !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        object-fit: contain !important;
+        object-position: center bottom !important;
+        mix-blend-mode: normal !important;
+        filter: drop-shadow(0 16px 18px rgba(59,39,27,0.2)) !important;
+        transform: scale(1.28) !important;
+    }
+
+    #cosmetic-rituals .collection-card--reishi .img-mask { transform: scale(1.48) translateY(7%) !important; }
+    #cosmetic-rituals .collection-card--micellar .pop-out-img { transform: scale(1.18) !important; }
+}
+
+/* Keep the cinematic hero controls authoritative over earlier legacy mobile rules. */
+@media (max-width: 768px) {
+    :root {
+        --site-header-height: 68px;
+    }
+
+    .hero-slider-container .hero-content .hero-actions {
+        display: flex !important;
+        width: min(100%, 360px) !important;
+        max-width: none !important;
+        margin: 0 !important;
+        flex-direction: row !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+    }
+
+    .hero-slider-container .hero-content .hero-actions .btn {
+        width: auto !important;
+        min-width: 0 !important;
+        min-height: 42px !important;
+        max-width: none !important;
+        padding: 10px 13px !important;
+        flex: 1 1 0 !important;
+        border-radius: 0 !important;
+        background: #171310 !important;
+        box-shadow: none !important;
+        font-size: clamp(0.56rem, 2.35vw, 0.66rem) !important;
+    }
+
+    .hero-slider-container .hero-content .hero-actions .btn:only-child {
+        flex: 0 1 auto !important;
+        padding-inline: 18px !important;
+    }
+
+    .hero-slider-container .hero-content .hero-actions .btn-transparent {
+        background: rgba(10, 10, 10, 0.14) !important;
+    }
+
+    .hero-slider-container .hero-title .slide-text-line {
+        max-width: 100% !important;
+        font-size: clamp(2.05rem, 9.6vw, 2.8rem) !important;
+        line-height: 0.9 !important;
+    }
+
+    .hero-slider-container .hero-content,
+    .hero-slider-container .hero-content.content-left,
+    .hero-slider-container .hero-content.content-right {
+        padding: clamp(98px, 14svh, 128px) 20px 86px !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+
+    .hero-slider-container .hero-brand-badge {
+        justify-content: center !important;
+        text-align: center !important;
+    }
+
+    .hero-slider-container .hero-title {
+        width: min(100%, 370px) !important;
+        text-align: center !important;
+    }
+
+    .hero-slider-container .hero-subtitle {
+        margin: auto auto 14px !important;
+        padding-inline: 8px !important;
+        text-align: center !important;
+        text-wrap: balance;
+    }
+
+    .hero-slider-container .hero-content .hero-actions {
+        justify-content: center !important;
+        margin-inline: auto !important;
+    }
+
+    .hero-slider-container .hero-slide[data-slide="2"] .hero-title .slide-text-line,
+    .hero-slider-container .hero-slide[data-slide="3"] .hero-title .slide-text-line {
+        font-size: clamp(1.72rem, 8vw, 2.3rem) !important;
+        letter-spacing: -0.038em !important;
+    }
+
+    .hero-slider-container .hero-subtitle {
+        display: -webkit-box !important;
+        max-width: 34ch !important;
+        overflow: hidden !important;
+        font-size: clamp(0.74rem, 3vw, 0.84rem) !important;
+        line-height: 1.46 !important;
+        -webkit-box-orient: vertical !important;
+        -webkit-line-clamp: 2 !important;
+    }
+
+    .is-mobile-coverflow .image-stream-content {
+        padding: 76px 20px 38px !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+
+    .is-mobile-coverflow .image-stream-heading {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        text-align: center !important;
+    }
+
+    .is-mobile-coverflow .image-stream-label {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    .is-mobile-coverflow .image-stream-heading h2 {
+        font-size: clamp(2.05rem, 9.2vw, 2.8rem) !important;
+        line-height: 0.92 !important;
+        letter-spacing: -0.038em !important;
+    }
+
+    .is-mobile-coverflow .image-stream-scene {
+        inset: clamp(244px, 31svh, 276px) 0 clamp(198px, 25svh, 220px) !important;
+    }
+
+    .is-mobile-coverflow .image-stream-footer {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+
+    .is-mobile-coverflow .image-stream-link {
+        margin-inline: auto !important;
+    }
+
+    .is-mobile-coverflow .image-stream-footer p {
+        max-width: 34ch !important;
+        color: rgba(255, 255, 255, 0.82) !important;
+    }
+
+    .brand-manifesto {
+        min-height: 88svh;
+        padding: clamp(96px, 18svh, 142px) 20px 96px;
+        place-items: center;
+    }
+
+    .brand-manifesto-inner {
+        width: 100%;
+        align-items: center;
+        text-align: center;
+    }
+
+    .manifesto-title {
+        max-width: 10ch;
+        justify-content: center;
+        column-gap: 0.18em;
+        font-size: clamp(3rem, 13.2vw, 4.35rem) !important;
+        line-height: 0.88 !important;
+        text-align: center;
+    }
+
+    .manifesto-description {
+        max-width: 34ch;
+        margin-top: 42px;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem !important;
+        line-height: 1.68 !important;
+        text-align: center;
+    }
+
+    .manifesto-values {
+        width: 100%;
+        margin-top: 64px;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .manifesto-values li {
+        font-size: clamp(1.05rem, 4.8vw, 1.35rem);
+    }
+
+    /* Mobile Studio uses real grid rows, so copy can never overlap the gallery. */
+    .image-stream-section.is-mobile-coverflow {
+        display: grid !important;
+        padding: 88px 0 36px !important;
+        grid-template-columns: 100% !important;
+        grid-template-rows: auto minmax(280px, 1fr) auto !important;
+        row-gap: 20px !important;
+    }
+
+    .is-mobile-coverflow .image-stream-content {
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 3 !important;
+        display: grid !important;
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 88px 0 36px !important;
+        grid-template-columns: 100% !important;
+        grid-template-rows: auto minmax(280px, 1fr) auto !important;
+        row-gap: 20px !important;
+    }
+
+    .is-mobile-coverflow .image-stream-heading {
+        grid-row: 1 !important;
+        justify-self: stretch !important;
+        padding: 0 20px !important;
+    }
+
+    .is-mobile-coverflow .image-stream-scene {
+        position: relative !important;
+        inset: auto !important;
+        grid-row: 2 !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: 280px !important;
+        overflow: hidden !important;
+    }
+
+    .is-mobile-coverflow .mobile-coverflow-track {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .is-mobile-coverflow .image-stream-footer {
+        grid-row: 3 !important;
+        justify-self: stretch !important;
+        padding: 0 20px !important;
+    }
+
+    /* One restrained accent tone across every editorial label. */
+    .text-copper,
+    .section-header .label,
+    .image-stream-label,
+    .manifesto-title em,
+    .hero-slider-container .hero-brand-badge,
+    .hero-slider-container .hero-slide[data-slide="0"] .hero-brand-badge,
+    .hero-slider-container .hero-slide[data-slide="2"] .hero-brand-badge,
+    .hero-slider-container .hero-slide[data-slide="3"] .hero-brand-badge {
+        color: var(--color-accent) !important;
     }
 }

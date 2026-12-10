@@ -1,0 +1,361 @@
+/* Editorial serif language shared with the main hero. */
+.hero-title,
+.hero-title .slide-text-line {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+}
+
+.hero-title .slide-text-line {
+    font-size: clamp(3.4rem, 5.15vw, 5.9rem);
+    line-height: 0.91;
+    letter-spacing: -0.045em;
+}
+
+.hero-title .slide-text-line.text-copper {
+    font-style: italic;
+    font-weight: 400;
+}
+
+@media (min-width: 769px) {
+    .hero-content.content-right,
+    .hero-content.content-left {
+        display: flex;
+        max-width: min(43vw, 620px);
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero-content.content-right { margin-right: clamp(34px, 5vw, 86px); }
+    .hero-content.content-left { margin-left: clamp(34px, 5vw, 86px); }
+
+    .hero-content .hero-brand-badge {
+        justify-content: center;
+    }
+
+    .hero-content .hero-title {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero-content .hero-title .slide-text-line {
+        font-size: clamp(3.15rem, 4.35vw, 5.15rem);
+        line-height: 0.88;
+    }
+
+    .hero-content.content-right .hero-subtitle,
+    .hero-content.content-left .hero-subtitle {
+        max-width: 42ch;
+        margin: 22px auto 24px;
+        line-height: 1.65;
+        text-align: center;
+        text-wrap: balance;
+    }
+
+    .hero-content.content-right .hero-actions,
+    .hero-content.content-left .hero-actions {
+        justify-content: center;
+    }
+}
+
+/* Single-stage product ritual: the product is part of each photograph. */
+#cosmetic-rituals.ritual-showcase {
+    position: relative;
+    width: 100%;
+    height: 260svh;
+    min-height: 1900px;
+    padding: 0;
+    overflow: visible;
+    background: #e5d2be;
+}
+
+.ritual-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100svh - var(--site-header-height));
+    min-height: 640px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #e5d2be;
+}
+
+#cosmetic-rituals.ritual-showcase.is-stage-fixed .ritual-stage {
+    position: fixed;
+    top: var(--site-header-height);
+    bottom: auto;
+}
+
+#cosmetic-rituals.ritual-showcase.is-stage-past .ritual-stage {
+    position: absolute;
+    top: auto;
+    bottom: 0;
+}
+
+.ritual-backgrounds,
+.ritual-background {
+    position: absolute;
+    inset: 0;
+}
+
+.ritual-background {
+    --ritual-tone: #dec0a2;
+    z-index: 0;
+    opacity: 0;
+    background-color: #dec0a2;
+    background-position: right center;
+    background-repeat: no-repeat;
+    background-size: max(78vw, calc((100vh - var(--site-header-height)) * 1.5)) auto;
+    transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity;
+}
+
+.ritual-background::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--ritual-tone) 0%, var(--ritual-tone) 19%, transparent 43%);
+    content: "";
+    pointer-events: none;
+}
+
+.ritual-background.is-active { opacity: 1; }
+.ritual-background--bond { --ritual-tone: #dec0a2; background-color: var(--ritual-tone); background-image: url("assets/images/ritual-scene-bond-v2.jpg"); }
+.ritual-background--reishi { --ritual-tone: #d8c4cf; background-color: var(--ritual-tone); background-image: url("assets/images/ritual-scene-reishi-v2.jpg"); }
+.ritual-background--micellar {
+    --ritual-tone: #d7d0bd;
+    background-color: var(--ritual-tone);
+    background-image: url("assets/images/ritual-scene-micellar-v2.jpg");
+    background-position: right 34%;
+}
+
+.ritual-stories {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.ritual-story {
+    position: absolute;
+    top: 50%;
+    left: clamp(56px, 9vw, 144px);
+    width: min(44vw, 660px);
+    color: #191512;
+    opacity: 0;
+    transform: translate3d(0, calc(-50% + 18px), 0);
+    transition: opacity 0.46s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.ritual-story.is-active {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0);
+    pointer-events: auto;
+}
+
+.ritual-kicker {
+    display: block;
+    margin-bottom: 16px;
+    color: rgba(25, 21, 18, 0.68);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.ritual-story h2,
+.ritual-story h3 {
+    max-width: 13.5ch;
+    margin: 0;
+    color: #171310;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: clamp(3.65rem, 5vw, 6.15rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 0.88;
+    text-wrap: balance;
+}
+
+.ritual-story p {
+    max-width: 36ch;
+    margin: 20px 0 0;
+    color: rgba(25, 21, 18, 0.76);
+    font-size: clamp(0.98rem, 1.12vw, 1.14rem);
+    line-height: 1.65;
+    text-wrap: balance;
+}
+
+.ritual-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: 24px;
+    padding: 0 0 5px;
+    border-bottom: 1px solid rgba(25, 21, 18, 0.58);
+    color: #171310;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    pointer-events: auto;
+    transition: border-color 0.25s ease, gap 0.25s ease;
+}
+
+.ritual-link:hover,
+.ritual-link:focus-visible {
+    gap: 18px;
+    border-color: #171310;
+}
+
+.ritual-progress {
+    position: absolute;
+    right: clamp(26px, 4vw, 68px);
+    bottom: clamp(28px, 4vw, 56px);
+    z-index: 3;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    color: rgba(25, 21, 18, 0.58);
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+}
+
+.ritual-progress-current {
+    color: #171310;
+    font-size: 1.55rem;
+}
+
+.ritual-progress i {
+    display: block;
+    width: 76px;
+    height: 1px;
+    margin-left: 12px;
+    overflow: hidden;
+    background: rgba(25, 21, 18, 0.2);
+}
+
+.ritual-progress i::after {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #171310;
+    content: "";
+    transform: scaleX(var(--ritual-progress, 0.3333));
+    transform-origin: left;
+    transition: transform 0.2s linear;
+}
+
+@media (max-width: 768px) {
+    .hero-title .slide-text-line {
+        font-size: clamp(2.2rem, 10vw, 3.2rem) !important;
+        line-height: 0.9 !important;
+        letter-spacing: -0.04em !important;
+    }
+
+    #cosmetic-rituals.ritual-showcase {
+        height: 245svh !important;
+        min-height: 1680px !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    .ritual-stage {
+        height: calc(100svh - var(--site-header-height));
+        min-height: 620px;
+    }
+
+    .ritual-stage::after {
+        position: absolute;
+        inset: auto 0 0;
+        z-index: 1;
+        height: 48%;
+        background: linear-gradient(0deg, rgba(246, 239, 231, 0.99) 0%, rgba(246, 239, 231, 0.94) 48%, rgba(246, 239, 231, 0) 100%);
+        content: "";
+        pointer-events: none;
+    }
+
+    .ritual-background {
+        background-position: 86% center;
+        background-size: auto 100%;
+    }
+
+    .ritual-background::after { display: none; }
+
+    .ritual-background--reishi { background-position: 84% center; }
+    .ritual-background--micellar { background-position: 81% center; }
+
+    .ritual-story,
+    .ritual-story.is-active {
+        top: auto;
+        right: 20px;
+        bottom: 64px;
+        left: 20px;
+        width: auto;
+        transform: translate3d(0, 14px, 0);
+    }
+
+    .ritual-story.is-active { transform: translate3d(0, 0, 0); }
+
+    .ritual-kicker {
+        margin-bottom: 11px;
+        font-size: 0.55rem;
+        letter-spacing: 0.17em;
+    }
+
+    .ritual-story h2,
+    .ritual-story h3 {
+        max-width: 12ch;
+        font-size: clamp(2.35rem, 10.8vw, 3.25rem);
+        line-height: 0.88;
+    }
+
+    .ritual-story p {
+        display: -webkit-box;
+        max-width: 35ch;
+        margin-top: 13px;
+        overflow: hidden;
+        font-size: 0.78rem;
+        line-height: 1.5;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .ritual-link {
+        min-height: 38px;
+        margin-top: 12px;
+        font-size: 0.61rem;
+    }
+
+    .ritual-progress {
+        top: 88px;
+        right: 18px;
+        bottom: auto;
+        color: rgba(25, 21, 18, 0.46);
+    }
+
+    .ritual-progress-current { font-size: 1.35rem; }
+    .ritual-progress i { display: none; }
+}
+
+@media (max-width: 360px), (max-width: 768px) and (max-height: 700px) {
+    .ritual-story,
+    .ritual-story.is-active { bottom: 42px; }
+
+    .ritual-story h2,
+    .ritual-story h3 { font-size: clamp(2rem, 10vw, 2.55rem); }
+
+    .ritual-story p { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #cosmetic-rituals.ritual-showcase.is-reduced-motion {
+        height: 100svh !important;
+        min-height: 640px !important;
+    }
+
+    .ritual-background,
+    .ritual-story { transition: none; }
+}

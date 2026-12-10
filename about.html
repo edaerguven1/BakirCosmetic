@@ -5,17 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kurumsal | Bakır Cosmetic</title>
-    <meta name="description" content="Bakır Cosmetic hakkında bilgiler, vizyonumuz ve misyonumuz.">
+    <meta name="description" content="1978'den bugüne Bakır Cosmetic'in hikâyesi, değerleri, vizyonu ve profesyonel güzellik dünyasına sunduğu çözümler.">
+    <link rel="preload" as="image" href="assets/images/about-store2.webp" fetchpriority="high">
     <link rel="stylesheet" href="assets/css/fonts.css?v=1">
     <link rel="stylesheet" href="assets/css/fontawesome.min.css?v=2">
 
-    <link rel="stylesheet" href="style.css?v=43">
-    <link rel="stylesheet" href="mobile.css?v=40" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="style.css?v=54">
+    <link rel="stylesheet" href="mobile.css?v=62" media="screen and (max-width: 768px)">
     <link rel="icon" type="image/png" href="assets/images/logoo2.png">
-    <link rel="stylesheet" href="assets/css/about.css?v=1">
+    <link rel="stylesheet" href="assets/css/about.css?v=2">
 </head>
 
-<body>
+<body class="about-page">
 
     <a class="skip-link" href="#main-content">Ana içeriğe geç</a>
 
@@ -47,294 +48,119 @@
         </nav>
     </div>
 
-    <main id="main-content">
-    <!-- Animated Gradient Hero -->
-    <section class="gradient-hero">
-        <canvas id="hero-canvas"></canvas>
-        <div class="hero-content">
-            <span class="hero-label">Hakkımızda</span>
-            <h1 class="hero-title">KURUMSAL</h1>
-            <div class="hero-line"></div>
-            <p class="hero-sub">Değerlerimiz, hikayemiz ve geleceğe bakışımız</p>
-        </div>
-    </section>
-
-    <!-- ── HİKAYE ── -->
-    <section class="section" style="padding: 100px 0;">
-        <div class="container">
-            <div class="split-section about-story-section" style="min-height: auto; margin-bottom: 100px;">
-
-                <div class="split-side story-reveal" style="padding: 0; border: none;">
-                    <div class="content" style="max-width: 100%; text-align: left;">
-                        <span class="label"
-                            style="color: var(--color-copper); letter-spacing: 0.1em; font-weight: 600;">HİKAYEMİZ</span>
-                        <h2 style="font-size: 2.5rem; margin: 20px 0;">Güzelliğin Profesyonel Mimarı</h2>
-                        <p style="color: var(--color-text-muted); margin-bottom: 20px;">
-                            Bakır Cosmetic, kuaför salonlarının ihtiyaç duyduğu tüm profesyonel ürünleri ve ekipmanları
-                            en yüksek kalite standartlarında sunmak amacıyla kurulmuştur. Şanlıurfa merkezli firmamız,
-                            sadece bir tedarikçi değil, aynı zamanda salon işletmecilerinin çözüm ortağıdır.
-                        </p>
-                        <p style="color: var(--color-text-muted);">
-                            Yılların verdiği tecrübe ile sektörün dinamiklerini yakından takip ediyor, global trendleri
-                            yerel pazara entegre ediyoruz. "Bakır İtriyat" olarak başladığımız bu yolculukta, bugün
-                            "Bakır Cosmetic" markasıyla bölgenin en güçlü tedarik ağlarından birine sahibiz.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="split-side story-reveal right"
-                    style="padding: 0; border: none; min-height: 450px; position: relative;">
-
-                    <div class="aesthetic-gallery" id="store-gallery">
-                        <img class="store-gallery-image is-active" loading="lazy" decoding="async"
-                            src="assets/images/about-store2.webp" alt="Bakır Cosmetic merkez mağazası dış görünümü">
-                    </div>
-                </div>
+    <main id="main-content" class="about-experience">
+        <section class="about-heritage" aria-labelledby="heritage-title">
+            <div class="about-heritage-media" aria-hidden="true">
+                <img src="assets/images/about-store2.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
             </div>
-
-            <!-- VİZYON / MİSYON — flip kartlar -->
-            <div class="vision-mission-grid"
-                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; min-height: 280px;">
-
-                <div class="vm-card">
-                    <div class="vm-card-inner">
-                        <div class="vm-front">
-                            <i class="fa-solid fa-eye"></i>
-                            <h3>VİZYON</h3>
-                            <p
-                                style="font-size:0.75rem; color:rgba(255,255,255,0.3); margin-top:8px; letter-spacing:2px;">
-                                Kartı çevir →</p>
-                        </div>
-                        <div class="vm-back">
-                            <p>Sektördeki yeniliklerin öncüsü olarak, kuaförlük sanatına değer katan, estetik ve
-                                kaliteyi
-                                ulaşılabilir kılan, Türkiye'nin lider profesyonel kozmetik tedarikçisi ve salon tasarım
-                                markası olmak.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="vm-card">
-                    <div class="vm-card-inner">
-                        <div class="vm-front">
-                            <i class="fa-solid fa-bullseye"></i>
-                            <h3>MİSYON</h3>
-                            <p
-                                style="font-size:0.75rem; color:rgba(255,255,255,0.3); margin-top:8px; letter-spacing:2px;">
-                                Kartı çevir →</p>
-                        </div>
-                        <div class="vm-back">
-                            <p>Müşterilerimize en kaliteli ürünleri ve en yenilikçi salon tasarımlarını sunarak, onların
-                                iş
-                                süreçlerine değer katmak. Etik ticaret anlayışımızla, sürdürülebilir başarı ve
-                                karşılıklı güvene
-                                dayalı uzun soluklu iş birlikleri kurmak.</p>
-                        </div>
-                    </div>
-                </div>
-
+            <div class="about-heritage-shade" aria-hidden="true"></div>
+            <div class="about-heritage-copy">
+                <span class="about-kicker">Bakır Cosmetic — 1978'den beri</span>
+                <h1 id="heritage-title"><span>Değişen zaman.</span><em>Değişmeyen değerler.</em></h1>
+                <p>Şanlıurfa'dan profesyonel güzellik dünyasına uzanan köklü bir yolculuk.</p>
             </div>
-        </div>
-    </section>
+            <div class="about-heritage-year" aria-label="Kuruluş yılı 1978"><span>19</span><strong>78</strong></div>
+            <span class="about-scroll-cue" aria-hidden="true">Hikâyeyi keşfet <i></i></span>
+        </section>
 
-    <!-- ── NEDEN BAKIR? ── -->
-    <section class="why-section">
-        <div class="container">
-            <div class="why-header">
-                <span class="label">FARKIMIZ</span>
-                <h2>Neden Bakır Cosmetic?</h2>
+        <section class="about-roots" aria-labelledby="roots-title">
+            <header class="about-section-heading" data-reveal>
+                <span class="about-kicker">Köklerimiz</span>
+                <h2 id="roots-title">Geçmişten aldığımız güçle,<br><em>geleceğe yön veriyoruz.</em></h2>
+            </header>
+            <div class="about-roots-layout">
+                <figure class="roots-visual roots-visual--store" data-parallax="-7">
+                    <img src="assets/images/about-store2.webp" alt="Bakır Cosmetic merkez mağazasının dış görünümü" width="1600" height="900" loading="lazy" decoding="async">
+                    <figcaption>Şanlıurfa — merkez mağaza</figcaption>
+                </figure>
+                <div class="roots-copy roots-copy--one" data-reveal>
+                    <span>01 / Başlangıç</span>
+                    <p>1978'de Bakır İtriyat adıyla başlayan yolculuğumuz, profesyonel güzellik sektörünü yakından tanıyan köklü bir deneyime dönüştü.</p>
+                </div>
+                <figure class="roots-visual roots-visual--product" data-parallax="10">
+                    <img src="assets/images/about-roots-heritage-v2.png" alt="Profesyonel saç bakımının geçmişini ve bugününü buluşturan editoryal sahne" width="1448" height="1086" loading="lazy" decoding="async">
+                </figure>
+                <div class="roots-transition" data-reveal aria-label="Bakır İtriyat'tan Bakır Cosmetic'e">
+                    <span>Bakır İtriyat</span><i aria-hidden="true"></i><strong>Bakır Cosmetic</strong>
+                </div>
+                <div class="roots-copy roots-copy--two" data-reveal>
+                    <span>02 / Bugün</span>
+                    <p>Bugün kuaför salonlarının profesyonel ürün, ekipman ve mekân ihtiyaçlarını aynı uzmanlık çatısı altında buluşturuyoruz.</p>
+                    <p>Global trendleri yerel pazarın gerçekleriyle birleştiriyor; yalnızca tedarik eden değil, salonların gelişimine eşlik eden bir çözüm ortağı olarak çalışıyoruz.</p>
+                </div>
+                <figure class="roots-visual roots-visual--salon" data-parallax="-5">
+                    <img src="assets/images/salon2.webp" alt="Bakır Cosmetic tarafından tasarlanan profesyonel kuaför salonu" width="1620" height="1080" loading="lazy" decoding="async">
+                </figure>
             </div>
+        </section>
 
-            <div class="why-grid">
-
-                <div class="why-card">
-                    <div class="why-icon"><i class="fa-solid fa-medal"></i></div>
-                    <div class="why-number">45+</div>
-                    <div class="why-title">Yıl Tecrübe</div>
-                    <div class="why-line"></div>
-                    <p class="why-desc">1978'den bu yana sektörün içindeyiz. Deneyimimiz, her adımda rehberiniz olur.
-                    </p>
-                </div>
-
-                <div class="why-card">
-                    <div class="why-icon"><i class="fa-solid fa-globe"></i></div>
-                    <div class="why-number">15+</div>
-                    <div class="why-title">Global Marka</div>
-                    <div class="why-line"></div>
-                    <p class="why-desc">Schwarzkopf, Wella ve daha fazlası. Dünyanın en iyilerini kapınıza getiriyoruz.</p>
-                </div>
-
-                <div class="why-card">
-                    <div class="why-icon"><i class="fa-solid fa-key"></i></div>
-                    <div class="why-number">150+</div>
-                    <div class="why-title">Teslim Edilen Salon</div>
-                    <div class="why-line"></div>
-                    <p class="why-desc">Tasarımdan uygulamaya, anahtar teslim salon projelerinde güvenilir çözüm
-                        ortağınız.</p>
-                </div>
-
-                <div class="why-card">
-                    <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
-                    <div class="why-number">7/24</div>
-                    <div class="why-title">Destek</div>
-                    <div class="why-line"></div>
-                    <p class="why-desc">Satış öncesi ve sonrası kesintisiz destek. Sorunlarınız bizim sorunumuzdur.</p>
-                </div>
-
+        <section class="about-beliefs" aria-labelledby="beliefs-title">
+            <header class="about-section-heading about-section-heading--light" data-reveal>
+                <span class="about-kicker">Yönümüz</span>
+                <h2 id="beliefs-title">Bugünü anlayan,<br><em>yarını tasarlayan.</em></h2>
+            </header>
+            <div class="belief-panels" role="group" aria-label="Vizyon ve misyonumuz">
+                <button class="belief-panel is-active" type="button" aria-expanded="true" style="--belief-image:url('../images/about-vision-salon-v2.png')">
+                    <span class="belief-index">01</span>
+                    <span class="belief-copy"><small>Vizyon</small><strong>Güzelliğin geleceğine yön vermek.</strong><span>Sektörde yeniliklerin öncüsü; estetik, kalite ve profesyonel salon deneyimini buluşturan güçlü bir marka olmak.</span></span>
+                </button>
+                <button class="belief-panel" type="button" aria-expanded="false" style="--belief-image:url('../images/about-mission-training-v2.png')">
+                    <span class="belief-index">02</span>
+                    <span class="belief-copy"><small>Misyon</small><strong>Profesyonellerle birlikte büyümek.</strong><span>Kaliteli ürün, yenilikçi salon çözümleri ve etik ticaret anlayışıyla uzun soluklu, güvene dayalı iş birlikleri kurmak.</span></span>
+                </button>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ── MARKA DUVARI ── -->
-    <section class="brands-section">
-        <div class="container">
-            <div class="brands-header">
-                <span class="label">İŞ ORTAKLARIMIZ</span>
-                <h2>Çalıştığımız Markalar</h2>
-                <p>Dünya'nın önde gelen profesyonel kozmetik markaları ile iş ortağıyız.</p>
+        <section class="about-difference" aria-labelledby="difference-title">
+            <header class="about-section-heading" data-reveal>
+                <span class="about-kicker">Bakır Cosmetic farkı</span>
+                <h2 id="difference-title">Deneyimin <em>ötesinde.</em></h2>
+            </header>
+            <div class="difference-mosaic">
+                <article class="difference-tile difference-tile--heritage" data-reveal>
+                    <img src="assets/images/about-store2.webp" alt="Bakır Cosmetic mağazası" width="1600" height="900" loading="lazy" decoding="async">
+                    <div><span>1978'den beri</span><h3>Köklü sektör deneyimi</h3><p>Sektörü sahadan tanıyan, değişimi deneyimle birleştiren bir bakış.</p></div>
+                </article>
+                <article class="difference-tile difference-tile--portfolio" data-reveal>
+                    <img src="assets/images/about-portfolio-v2.png" alt="Profesyonel saç bakım ürünlerinden oluşan premium showroom seçkisi" width="1448" height="1086" loading="lazy" decoding="async">
+                    <div><h3>Geniş marka ve ürün portföyü</h3><p>Salonların farklı ihtiyaçlarına karşılık veren seçkin profesyonel çözümler.</p></div>
+                </article>
+                <article class="difference-tile difference-tile--design" data-reveal>
+                    <img src="assets/images/about-salon-design-v2.png" alt="Malzeme örnekleri ve planlarla birlikte tasarlanan premium kuaför salonu" width="1122" height="1402" loading="lazy" decoding="async">
+                    <div><h3>Profesyonel salon çözümleri</h3><p>Planlamadan uygulamaya, işlev ve estetiği birlikte ele alan mekânlar.</p></div>
+                </article>
+                <article class="difference-tile difference-tile--support" data-reveal>
+                    <img src="assets/images/about-support-v2.png" alt="Profesyonel ürün seçimi için salonda danışmanlık veren uzman" width="1672" height="941" loading="lazy" decoding="async">
+                    <div><h3>Satış öncesi ve sonrası destek</h3><p>Doğru üründen doğru uygulamaya, profesyonellerin yanında duran yaklaşım.</p></div>
+                </article>
             </div>
+        </section>
 
-            <div class="brands-grid">
-                                                                <div class="brand-item">
-                    <span class="brand-name">Olaplex</span>
-                    <span class="brand-tag">Bağ & Bakım</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Osis+</span>
-                    <span class="brand-tag">Şekillendirme</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Morfose</span>
-                    <span class="brand-tag">Saç Bakımı</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Vasso</span>
-                    <span class="brand-tag">Profesyonel Bakım</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Tanis</span>
-                    <span class="brand-tag">Kozmetik Serisi</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Schwarzkopf</span>
-                    <span class="brand-tag">Saç Bakımı & Renk</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Icolor Naturel</span>
-                    <span class="brand-tag">Renklendirme</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Renna</span>
-                    <span class="brand-tag">Profesyonel Kozmetik</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Bonhair</span>
-                    <span class="brand-tag">Şekillendirme</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Eyüp Sabri Tuncer</span>
-                    <span class="brand-tag">Kişisel Bakım</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Brazilla Blond</span>
-                    <span class="brand-tag">Saç Bakımı</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Daimon</span>
-                    <span class="brand-tag">Kozmetik</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Framesi</span>
-                    <span class="brand-tag">Kozmetik</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Nish Man</span>
-                    <span class="brand-tag">Kozmetik</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Selective</span>
-                    <span class="brand-tag">Kozmetik</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Perfect Shine</span>
-                    <span class="brand-tag">Parlaklık</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Gold Blocker</span>
-                    <span class="brand-tag">Renk Koruma</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">X Pro Harmony</span>
-                    <span class="brand-tag">Keratin & Bakım</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Trina</span>
-                    <span class="brand-tag">Ekipman</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Combinal</span>
-                    <span class="brand-tag">Kaş & Kirpik</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Staleks</span>
-                    <span class="brand-tag">Aletler</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Hector</span>
-                    <span class="brand-tag">Demirbaş</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Astra</span>
-                    <span class="brand-tag">Sarf Malzeme</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Hush</span>
-                    <span class="brand-tag">Kozmetik</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Arcade</span>
-                    <span class="brand-tag">Kozmetik</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Radical</span>
-                    <span class="brand-tag">Kozmetik</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Diamond</span>
-                    <span class="brand-tag">Kozmetik</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Kuaf</span>
-                    <span class="brand-tag">Kozmetik</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Smoothly</span>
-                    <span class="brand-tag">Kozmetik</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Wella</span>
-                    <span class="brand-tag">Kozmetik</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Karseell</span>
-                    <span class="brand-tag">Kolajen Bakım</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Momentum Professional</span>
-                    <span class="brand-tag">Saç Bakımı</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Sansiro</span>
-                    <span class="brand-tag">Kozmetik</span>
-                </div>
-                <div class="brand-item">
-                    <span class="brand-name">Feluxe</span>
-                    <span class="brand-tag">Kozmetik</span>
-                </div>
+        <section class="about-brands" aria-labelledby="brands-title">
+            <header class="about-section-heading about-section-heading--center" data-reveal>
+                <span class="about-kicker">Marka portföyümüz</span>
+                <h2 id="brands-title">Dünyanın seçkin markaları,<br><em>tek bir çatı altında.</em></h2>
+                <p>Profesyonel güzellik dünyasının önde gelen markalarını sektörün uzmanlarıyla buluşturuyoruz.</p>
+            </header>
+            <button class="brand-motion-toggle" type="button" aria-pressed="false"><span>Hareketi durdur</span><i aria-hidden="true"></i></button>
+            <div class="brand-orbit brand-orbit--forward" aria-label="Markalar: Olaplex, Osis+, Morfose, Schwarzkopf, Framesi, Selective, Trina, Staleks">
+                <div class="brand-orbit-track"><span>Olaplex</span><span>Osis+</span><span>Morfose</span><span>Schwarzkopf</span><span>Framesi</span><span>Selective</span><span>Trina</span><span>Staleks</span><span aria-hidden="true">Olaplex</span><span aria-hidden="true">Osis+</span><span aria-hidden="true">Morfose</span><span aria-hidden="true">Schwarzkopf</span><span aria-hidden="true">Framesi</span><span aria-hidden="true">Selective</span><span aria-hidden="true">Trina</span><span aria-hidden="true">Staleks</span></div>
             </div>
-        </div>
-    </section>
+            <div class="brand-orbit brand-orbit--reverse" aria-label="Markalar: Vasso, Tanis, Icolor Naturel, Renna, Bonhair, Karseell, Momentum Professional, Eyüp Sabri Tuncer">
+                <div class="brand-orbit-track"><span>Vasso</span><span>Tanis</span><span>Icolor Naturel</span><span>Renna</span><span>Bonhair</span><span>Karseell</span><span>Momentum Professional</span><span>Eyüp Sabri Tuncer</span><span aria-hidden="true">Vasso</span><span aria-hidden="true">Tanis</span><span aria-hidden="true">Icolor Naturel</span><span aria-hidden="true">Renna</span><span aria-hidden="true">Bonhair</span><span aria-hidden="true">Karseell</span><span aria-hidden="true">Momentum Professional</span><span aria-hidden="true">Eyüp Sabri Tuncer</span></div>
+            </div>
+            <a class="about-outline-link" href="products.html">Koleksiyonu keşfet <span aria-hidden="true">↗</span></a>
+        </section>
 
+        <section class="about-signature" aria-labelledby="signature-title">
+            <img src="assets/images/about-signature-v2.png" alt="Gün batımında profesyonel kuaför salonunda çalışan uzman ve müşterisi" width="1817" height="866" loading="lazy" decoding="async">
+            <div class="about-signature-shade" aria-hidden="true"></div>
+            <div class="about-signature-copy" data-reveal>
+                <span class="about-kicker">Birlikte daha ileri</span>
+                <h2 id="signature-title">Güzelliğin geleceğini<br><em>birlikte şekillendiriyoruz.</em></h2>
+                <a href="contact.html">Bizimle iletişime geçin <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
@@ -382,8 +208,10 @@
     </footer>
 
     <script src="cursor.js?v=2"></script>
-    <script src="main.js?v=20"></script>
-    <script src="assets/js/about.js?v=1"></script>
+    <script src="main.js?v=24"></script>
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/ScrollTrigger.min.js"></script>
+    <script src="assets/js/about.js?v=2"></script>
     <script src="privacy-modal.js?v=2"></script>
 </body>
 </html>

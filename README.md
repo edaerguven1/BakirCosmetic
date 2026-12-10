@@ -9,7 +9,7 @@ Bakır Cosmetic için geliştirilen responsive kurumsal ürün kataloğu ve salo
 - Dinamik ürün detay sayfaları ve ürüne özel WhatsApp mesajı
 - Responsive masaüstü, tablet ve mobil yerleşimler
 - Mobil hızlı arama ve WhatsApp bağlantıları
-- Hero slider ve klavye ile kullanılabilen proje carousel'i
+- Hero slider ve perspektif tabanlı Studio proje görsel akışı
 - Dört indirilebilir PDF ürün kataloğu
 - Erişilebilir mobil menü, modal odak yönetimi ve ana içeriğe geçiş bağlantısı
 - Özel 404 sayfası ve arama motoru tarama kuralları
@@ -59,7 +59,7 @@ Yayın öncesi denetim kapsamında:
 - kırık yerel kaynaklar ve ürün görselleri tarandı,
 - yinelenen kimlikler, yatay taşma ve etiketsiz etkileşimler kontrol edildi,
 - JavaScript sözdizimi ve tarayıcı konsolu doğrulandı,
-- mobil menü, ürün filtreleri, slider, carousel ve KVKK penceresi klavye ile test edildi.
+- mobil menü, ürün filtreleri, slider, Studio görsel akışı ve KVKK penceresi test edildi.
 
 ## Yayınlama
 

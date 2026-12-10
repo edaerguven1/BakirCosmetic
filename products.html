@@ -12,12 +12,13 @@
     <link rel="stylesheet" href="assets/css/fonts.css?v=1">
     <link rel="stylesheet" href="assets/css/fontawesome.min.css?v=2">
 
-    <link rel="stylesheet" href="style.css?v=43">
-    <link rel="stylesheet" href="mobile.css?v=40" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="style.css?v=54">
+    <link rel="stylesheet" href="mobile.css?v=62" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="assets/css/collection.css?v=11">
     <link rel="icon" type="image/png" href="assets/images/logoo2.png">
 </head>
 
-<body>
+<body class="collection-page">
 
     <a class="skip-link" href="#main-content">Ana içeriğe geç</a>
 
@@ -60,179 +61,94 @@
         </nav>
     </div>
 
-    <main id="main-content">
-    <!-- Page Header (Salon Noir Cinematic Luxury) -->
-    <section class="page-header collection-hero">
-        <div class="header-bg">
-            <img loading="lazy" decoding="async"  src="assets/images/products-header.webp" alt="Koleksiyon">
-            <div class="overlay luxury-overlay"></div>
-        </div>
-        <div class="container hero-content-center">
-            <h1>KOLEKSİYON</h1>
-            <p style="margin-top: 15px; font-size: 0.95rem; color: var(--color-champagne); font-style: italic; letter-spacing: 0.05em; opacity: 0.9;">
-                * Sitemizde yer alan ürünler, geniş yelpazemizin yalnızca küçük bir seçkisidir. Hepsi ve çok daha fazlası için sizi mağazamıza bekliyoruz.
-            </p>
-        </div>
-    </section>
+    <main id="main-content" class="collection-experience">
+        <section class="collection-campaign" aria-labelledby="collection-title">
+            <div class="collection-campaign-copy">
+                <span class="collection-kicker">Bakır Cosmetic / Koleksiyon</span>
+                <h1 id="collection-title">Profesyonel güzelliğin<br><em>sınırsız dünyası.</em></h1>
+                <p>Geniş ürün portföyümüzden özenle seçilmiş profesyonel ürünleri keşfedin.</p>
+                <a href="#collection-categories">Kategorileri keşfet <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="collection-campaign-art">
+                <img class="collection-campaign-editorial" src="assets/images/collection-hero-editorial.jpg" alt="Traverten yüzeyde şampanya, mürdüm ve şeftali tonlarında profesyonel kozmetik kompozisyonu" fetchpriority="high" decoding="async">
+            </div>
+        </section>
 
-    <!-- Main Content Area -->
-    <section class="catalog-section">
-        <div class="container layout-grid">
-
-            <!-- Mobile Filter Toggle -->
-            <button class="filter-toggle-btn" id="filter-toggle" type="button" aria-expanded="false" aria-controls="product-sidebar">
-                <i class="fa-solid fa-filter" aria-hidden="true"></i> FİLTRELE / KATEGORİLER
-            </button>
-
-            <!-- Sidebar Filters -->
-            <div class="sidebar-container">
-                <!-- Search Input -->
-                <div class="search-box">
-                    <label class="sr-only" for="product-search">Ürün veya marka ara</label>
-                    <input type="search" id="product-search" name="q" aria-label="Ürün veya marka ara" autocomplete="off" placeholder="Ürün veya marka ara...">
-                    <i class="fa-solid fa-search"></i>
+        <section class="collection-categories" id="collection-categories" aria-labelledby="category-title">
+            <header class="collection-section-head">
+                <div>
+                    <span class="collection-kicker">Kategoriler</span>
+                    <h2 id="category-title">İhtiyacınıza göre <em>keşfedin.</em></h2>
                 </div>
+            </header>
+            <div class="category-rail" id="category-visuals" role="group" aria-label="Ana ürün kategorileri"></div>
+        </section>
 
-                <aside class="sidebar" id="product-sidebar" aria-label="Ürün filtreleri">
-                    <button class="close-sidebar-btn" id="close-sidebar" type="button" aria-label="Filtreleri kapat">
-                        <i class="fa-solid fa-times" aria-hidden="true"></i>
-                    </button>
-
-                    <div class="filter-group">
-                        <h3>KATEGORİLER</h3>
-                        <div class="filter-tree" id="category-filters">
-                            <!-- All -->
-                            <button class="tree-item active" data-filter="all">Tümü</button>
-
-                            <!-- Group: Renklendirme -->
-                            <div class="tree-group">
-                                <button class="group-header" data-group="color,hair-dye,bleach,oxidant,spray-dye">Saç
-                                    Renklendirme</button>
-                                <div class="tree-children">
-                                    <button data-filter="hair-dye">Saç Boyaları</button>
-                                    <button data-filter="bleach">Saç Açıcılar</button>
-                                    <button data-filter="oxidant">Oksidanlar</button>
-                                    <button data-filter="spray-dye">Sprey Boya & Wax</button>
-                                </div>
+        <section class="collection-catalog" aria-labelledby="catalog-title">
+            <div class="collection-discovery-bar">
+                <div class="collection-discovery-inner">
+                    <label class="collection-search">
+                        <span class="sr-only">Ürün veya marka keşfet</span>
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" id="product-search" placeholder="Ürün, marka veya kategori ara..." autocomplete="off">
+                    </label>
+                    <div class="collection-desktop-filters">
+                        <div class="brand-picker" id="brand-picker">
+                            <button type="button" id="brand-picker-toggle" aria-expanded="false" aria-controls="brand-picker-panel"><span>Marka</span><strong id="brand-picker-label">Tümü</strong><i>⌄</i></button>
+                            <div class="brand-picker-panel" id="brand-picker-panel" hidden>
+                                <label><span class="sr-only">Markalarda ara</span><input type="search" id="brand-search" placeholder="Marka ara..." autocomplete="off"></label>
+                                <div id="brand-options" role="listbox" aria-label="Markalar"></div>
                             </div>
-
-                            <!-- Group: Şekillendirme -->
-                            <div class="tree-group">
-                                <button class="group-header" data-group="styling,styling-spray,foam,wax-gel">Saç
-                                    Şekillendirme</button>
-                                <div class="tree-children">
-                                    <button data-filter="styling-spray">Spreyler</button>
-                                    <button data-filter="foam">Köpükler</button>
-                                    <button data-filter="wax-gel">Wax & Jöle</button>
-                                </div>
-                            </div>
-
-                            <!-- Group: Bakım -->
-                            <div class="tree-group">
-                                <button class="group-header"
-                                    data-group="care,shampoo,conditioner,mask,blow-dry-water,dry-shampoo,care-oil,tonic,serum,protein-care">Saç
-                                    Bakım</button>
-                                <div class="tree-children">
-                                    <button data-filter="shampoo">Şampuanlar</button>
-                                    <button data-filter="conditioner">Saç Kremleri</button>
-                                    <button data-filter="mask">Saç Maskeleri</button>
-                                    <button data-filter="blow-dry-water">Fön Suları</button>
-                                    <button data-filter="dry-shampoo">Kuru Şampuanlar</button>
-                                    <button data-filter="care-oil">Bakım Yağları</button>
-                                    <button data-filter="tonic">Tonikler</button>
-                                    <button data-filter="serum">Serumlar</button>
-                                    <button data-filter="protein-care">Protein Bakım</button>
-                                </div>
-                            </div>
-
-                            <!-- Group: Erkek -->
-                            <div class="tree-group">
-                                <button class="group-header"
-                                    data-group="men-hair-care,beard-care,skin-care,men-hair-dye,men-perfume">Erkek
-                                    Bakım</button>
-                                <div class="tree-children">
-                                    <button data-filter="men-hair-care">Saç Bakım</button>
-                                    <button data-filter="beard-care">Sakal Bakım</button>
-                                    <button data-filter="skin-care">Cilt Bakım</button>
-                                    <button data-filter="men-hair-dye">Saç Boyaları</button>
-                                </div>
-                            </div>
-
-                            <!-- Group: Kişisel -->
-                            <div class="tree-group">
-                                <button class="group-header" data-group="perfume,lotion,cleanser">Kişisel Bakım</button>
-                                <div class="tree-children">
-                                    <button data-filter="perfume">Parfüm</button>
-                                    <button data-filter="lotion">Losyonlar</button>
-                                    <button data-filter="cleanser">Temizleyiciler</button>
-                                </div>
-                            </div>
-
-                            <!-- Group: Aksesuarlar -->
-                            <div class="tree-group">
-                                <button class="group-header"
-                                    data-group="tech,furniture,hair-accessories">Aksesuarlar</button>
-                                <div class="tree-children">
-                                    <button data-filter="hair-accessories">Saç Aksesuarları</button>
-                                    <button data-filter="tech">Teknik Cihazlar</button>
-                                    <button data-filter="furniture">Demirbaş</button>
-                                </div>
-                            </div>
-
                         </div>
+                        <button type="button" class="clear-filters" id="clear-filters">Temizle</button>
                     </div>
-
-                    <div class="filter-group">
-                        <h3>MARKALAR</h3>
-                        <div class="filter-tree" id="brand-filters">
-                            <button class="tree-item active" data-brand="all">Tümü</button>
-                            <button class="tree-item" data-brand="Olaplex">Olaplex</button>
-                            <button class="tree-item" data-brand="Osis+">Osis+</button>
-                            <button class="tree-item" data-brand="Morfose">Morfose</button>
-                            <button class="tree-item" data-brand="Vasso">Vasso</button>
-                            <button class="tree-item" data-brand="Tanis">Tanis</button>
-                            <button class="tree-item" data-brand="Schwarzkopf">Schwarzkopf</button>
-                            <button class="tree-item" data-brand="Icolor Naturel">Icolor Naturel</button>
-                            <button class="tree-item" data-brand="Bonhair">Bonhair</button>
-                            <button class="tree-item" data-brand="Eyüp Sabri Tuncer">Eyüp Sabri Tuncer</button>
-                            <button class="tree-item" data-brand="Brazilla Blond">Brazilla Blond</button>
-                            <button class="tree-item" data-brand="Daimon">Daimon</button>
-                            <button class="tree-item" data-brand="Framesi">Framesi</button>
-                            <button class="tree-item" data-brand="Nish Man">Nish Man</button>
-                            <button class="tree-item" data-brand="Selective">Selective</button>
-                            <button class="tree-item" data-brand="Perfect Shine">Perfect Shine</button>
-                            <button class="tree-item" data-brand="X Pro Harmony">X Pro Harmony</button>
-                            <button class="tree-item" data-brand="Hush">Hush</button>
-                            <button class="tree-item" data-brand="Arcade">Arcade</button>
-                            <button class="tree-item" data-brand="Radical">Radical</button>
-                            <button class="tree-item" data-brand="Smoothly">Smoothly</button>
-                            <button class="tree-item" data-brand="Wella">Wella</button>
-                            <button class="tree-item" data-brand="Karseell">Karseell</button>
-                            <button class="tree-item" data-brand="Momentum Professional">Momentum Professional</button>
-                        </div>
-                    </div>
-                </aside>
+                    <button type="button" class="mobile-filter-button" id="mobile-filter-button" aria-expanded="false" aria-controls="collection-filter-sheet"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Filtrele</span><b id="mobile-filter-count" hidden>0</b></button>
+                </div>
+                <div class="collection-subcategory-filter">
+                    <div class="subcategory-rail" id="subcategory-nav" aria-label="Ürün kategorileri"></div>
+                </div>
+                <div class="active-filter-row" id="active-filters" aria-label="Aktif filtreler"></div>
             </div>
 
-            <!-- Product Grid Area -->
-            <div class="catalog-content">
-                <div class="products-grid-container" id="product-container">
-                    <!-- Products will be injected here via JS -->
-                    <div class="loading-skeleton"></div>
-                    <div class="loading-skeleton"></div>
-                    <div class="loading-skeleton"></div>
+            <div class="collection-catalog-inner">
+                <header class="collection-catalog-head">
+                    <div>
+                        <span class="collection-kicker">Ürün seçkisi</span>
+                        <h2 id="catalog-title">Profesyonel <em>vitrin.</em></h2>
+                    </div>
+                    <p id="product-result-status" aria-live="polite"></p>
+                </header>
+                <div class="collection-product-grid" id="product-container" aria-live="polite" aria-busy="true">
+                    <div class="collection-skeleton"></div><div class="collection-skeleton"></div><div class="collection-skeleton"></div><div class="collection-skeleton"></div>
                 </div>
-
-                <!-- Pagination -->
-                <nav class="pagination-container" id="pagination-controls" aria-label="Ürün sayfaları">
-                    <!-- Buttons injected via JS -->
-                </nav>
+                <div class="collection-load-more" id="load-more-wrap">
+                    <button type="button" id="load-more-products">Daha fazla ürün keşfet <span aria-hidden="true">↓</span></button>
+                    <p id="load-more-status"></p>
+                </div>
             </div>
+        </section>
 
-        </div>
-    </section>
-
+        <section class="collection-closing" aria-labelledby="collection-closing-title">
+            <img src="assets/images/collection-closing-editorial.jpg" alt="Traverten yüzeyde şampanya, şeftali ve mürdüm tonlarında profesyonel bakım seçkisi" loading="lazy" decoding="async">
+            <div>
+                <span class="collection-kicker">Mağazamızda daha fazlası</span>
+                <h2 id="collection-closing-title">Keşfedeceğiniz çok daha <em>fazlası var.</em></h2>
+                <p>Web sitemizde yer alan ürünler, geniş ürün portföyümüzün yalnızca bir seçkisidir. Profesyonel ihtiyaçlarınıza uygun daha fazla ürün için sizi mağazamıza bekliyoruz.</p>
+                <a href="contact.html">Bizimle iletişime geçin <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
     </main>
+
+    <div class="collection-filter-backdrop" id="collection-filter-backdrop" hidden></div>
+    <aside class="collection-filter-sheet" id="collection-filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title" aria-hidden="true">
+        <header><div><span>Ürün keşfi</span><h2 id="filter-sheet-title">Filtreler</h2></div><button type="button" id="close-filter-sheet" aria-label="Filtreleri kapat">×</button></header>
+        <div class="filter-sheet-scroll">
+            <section><h3>Ana kategori</h3><div class="sheet-option-grid" id="sheet-group-options"></div></section>
+            <section><h3>Ürün kategorisi</h3><div class="sheet-option-grid" id="sheet-category-options"></div></section>
+            <section><h3>Markalar</h3><label class="sheet-brand-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="sheet-brand-search" placeholder="Marka ara..." autocomplete="off"></label><div class="sheet-option-grid sheet-brand-grid" id="sheet-brand-options"></div></section>
+        </div>
+        <footer><button type="button" id="sheet-clear-filters">Filtreleri temizle</button><button type="button" id="sheet-apply-filters">Sonuçları göster</button></footer>
+    </aside>
 
     <!-- Footer -->
     <footer id="contact" class="footer">
@@ -280,8 +196,9 @@
 
     <!-- Scripts -->
     <script src="cursor.js?v=2"></script>
-    <script src="data/products_db.js?v=4"></script>
-    <script src="main.js?v=20"></script>
+    <script src="data/products_db.js?v=5"></script>
+    <script src="main.js?v=26"></script>
+    <script src="assets/js/collection.js?v=9"></script>
     <script src="privacy-modal.js?v=2"></script>
 </body>
 </html>
