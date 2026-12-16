@@ -1,7 +1,7 @@
 /* Editorial serif language shared with the main hero. */
 .hero-title,
 .hero-title .slide-text-line {
-    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-family: "Iowan Old Style", Baskerville, Georgia, "Times New Roman", serif;
     font-weight: 400;
 }
 
@@ -66,7 +66,7 @@
     min-height: 1900px;
     padding: 0;
     overflow: visible;
-    background: #e5d2be;
+    background: var(--brand-cream, #f3ece2);
 }
 
 .ritual-stage {
@@ -78,7 +78,7 @@
     min-height: 640px;
     overflow: hidden;
     isolation: isolate;
-    background: #e5d2be;
+    background: var(--brand-cream, #f3ece2);
 }
 
 #cosmetic-rituals.ritual-showcase.is-stage-fixed .ritual-stage {
@@ -169,7 +169,7 @@
     max-width: 13.5ch;
     margin: 0;
     color: #171310;
-    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-family: "Iowan Old Style", Baskerville, Georgia, "Times New Roman", serif;
     font-size: clamp(3.65rem, 5vw, 6.15rem);
     font-weight: 400;
     letter-spacing: -0.045em;
@@ -218,7 +218,7 @@
     align-items: baseline;
     gap: 5px;
     color: rgba(25, 21, 18, 0.58);
-    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-family: "Iowan Old Style", Baskerville, Georgia, "Times New Roman", serif;
     font-size: 1rem;
     letter-spacing: 0.08em;
 }

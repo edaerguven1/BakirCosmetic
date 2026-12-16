@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // forcing every campaign image into the first page load.
         window.setTimeout(() => {
             ensureSlideBackground(slides[(currentSlide + 1) % slides.length]);
-        }, 1200);
+        }, slideDuration - 1400);
     }
 
     function nextSlide() {
@@ -138,12 +138,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initialize first slide and start auto-play
     ensureSlideBackground(slides[0]);
-    window.setTimeout(() => ensureSlideBackground(slides[1]), 1200);
+    window.setTimeout(() => ensureSlideBackground(slides[1]), slideDuration - 1400);
     showSlide(0);
     startAutoPlay();
 
     mobileMedia.addEventListener('change', () => {
-        slides.forEach((slide) => ensureSlideBackground(slide, true));
+        slides.forEach((slide) => {
+            const background = slide.querySelector('.hero-slide-bg');
+            if (!background) return;
+            background.style.removeProperty('background-image');
+            delete background.dataset.loadedSource;
+        });
+        ensureSlideBackground(slides[currentSlide], true);
+        window.setTimeout(
+            () => ensureSlideBackground(slides[(currentSlide + 1) % slides.length]),
+            slideDuration - 1400
+        );
     });
 
     document.addEventListener('visibilitychange', () => {

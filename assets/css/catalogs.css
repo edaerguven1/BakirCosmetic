@@ -1,11 +1,26 @@
 .catalog-library-page {
-    --catalog-ink: #0b0b0a;
-    --catalog-paper: #eee6db;
-    --catalog-paper-deep: #d9c9b7;
-    --catalog-copper: #d3a06a;
+    --catalog-ink: var(--brand-ink, #171310);
+    --catalog-dark: var(--brand-dark, #0d0c0b);
+    --catalog-paper: var(--brand-cream, #f3ece2);
+    --catalog-paper-deep: var(--brand-cream-alt, #e6d9c9);
+    --catalog-copper: var(--brand-copper-light, #d3a06a);
+    --catalog-copper-dark: var(--brand-copper-dark, #8a4f28);
     --catalog-white: #f7f3ed;
-    --catalog-serif: "Cormorant Garamond", "Iowan Old Style", Baskerville, Georgia, serif;
-    background: var(--catalog-ink);
+    --catalog-serif: "Iowan Old Style", Baskerville, Georgia, "Times New Roman", serif;
+    background: var(--catalog-dark);
+}
+
+/* Metadata and reader controls meet the minimum readable UI size. */
+.catalog-library-page .catalog-eyebrow,
+.catalog-library-page .publication-brand,
+.catalog-library-page .publication-meta,
+.catalog-library-page .publication-actions button,
+.catalog-library-page .publication-actions a,
+.catalog-library-page .reader-top-actions a,
+.catalog-library-page .reader-top-actions button,
+.catalog-library-page .reader-bottombar button,
+.catalog-library-page .reader-bottombar output {
+    font-size: max(.75rem, 12px) !important;
 }
 
 .catalog-library-page main { overflow: clip; }
@@ -40,10 +55,11 @@
 
 /* Archive */
 .publication-archive { position:relative;padding:clamp(90px,11vw,170px) 0 clamp(110px,12vw,185px);background:var(--catalog-paper);color:var(--catalog-ink); }
+.publication-archive .catalog-eyebrow { color:var(--catalog-copper-dark); }
 .catalog-archive-shell { width:min(100% - clamp(36px,7vw,130px),1640px);margin-inline:auto; }
 .catalog-archive-heading { display:grid;grid-template-columns:1fr minmax(280px,.55fr);gap:4rem;align-items:end;border-bottom:1px solid rgba(11,11,10,.2);padding-bottom:clamp(35px,5vw,70px); }
 .catalog-archive-heading h2 { margin:.8rem 0 0;color:var(--catalog-ink);font:400 clamp(4rem,6.5vw,7.8rem)/.82 var(--catalog-serif);letter-spacing:-.055em; }
-.catalog-archive-heading h2 em { color:#9e633b;font-weight:400; }
+.catalog-archive-heading h2 em { color:var(--catalog-copper-dark);font-weight:400; }
 .catalog-archive-heading p { max-width:36rem;margin:0 0 .4rem;color:rgba(11,11,10,.62);font:400 clamp(.92rem,1.1vw,1.08rem)/1.75 var(--font-body,Manrope,sans-serif); }
 .catalog-discovery { display:flex;gap:1rem;align-items:end;justify-content:space-between;margin-top:2.5rem; }
 .catalog-discovery[hidden] { display:none !important; }
@@ -52,11 +68,12 @@
 .catalog-filter-list { display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end; }
 .catalog-filter-list button { border:1px solid rgba(11,11,10,.22);border-radius:999px;padding:.7rem 1rem;background:transparent;color:var(--catalog-ink);font:650 .57rem/1 var(--font-body,Manrope,sans-serif);letter-spacing:.1em;text-transform:uppercase;cursor:pointer; }
 .catalog-filter-list button.is-active { border-color:var(--catalog-ink);background:var(--catalog-ink);color:var(--catalog-white); }
-.catalog-publication-grid { display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(55px,7vw,105px) clamp(24px,4vw,68px);align-items:start;margin-top:clamp(65px,8vw,115px); }
-.catalog-publication { grid-column:span 4;min-width:0;opacity:0;transform:translateY(35px);transition:opacity .7s ease,transform .8s cubic-bezier(.16,1,.3,1); }
+.catalog-publication-grid { display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(55px,7vw,105px) clamp(24px,4vw,68px);align-items:stretch;margin-top:clamp(65px,8vw,115px); }
+.catalog-publication { display:grid;grid-template-rows:auto 1fr;grid-column:span 4;min-width:0;opacity:0;transform:translateY(35px);transition:opacity .7s ease,transform .8s cubic-bezier(.16,1,.3,1); }
 .catalog-publication.is-visible { opacity:1;transform:none; }
 .catalog-publication.is-landscape { grid-column:span 8; }
 .publication-cover-button { position:relative;display:block;width:100%;border:0;padding:0;background:none;text-align:left;cursor:pointer;perspective:1200px; }
+.catalog-publication:not(.is-landscape) .publication-cover-button { display:flex;align-items:flex-end;justify-content:center;min-height:clamp(390px,38vw,530px); }
 .publication-cover { position:relative;width:min(100%,360px);margin-inline:auto;transform:rotateY(-2deg);transform-origin:left center;transition:transform .65s cubic-bezier(.16,1,.3,1),filter .45s ease;filter:drop-shadow(0 25px 20px rgba(55,37,22,.16)); }
 .is-landscape .publication-cover { width:100%;max-width:760px; }
 .publication-cover img { width:100%;height:auto;max-height:660px;object-fit:contain;object-position:center;background:#fff; }
@@ -64,15 +81,15 @@
 .publication-cover::after { content:"";position:absolute;inset:0 auto 0 0;width:4.5%;background:linear-gradient(90deg,rgba(0,0,0,.24),rgba(255,255,255,.13),transparent);pointer-events:none; }
 .publication-cover-button:hover .publication-cover,.publication-cover-button:focus-visible .publication-cover { transform:rotateY(1deg) translateY(-10px);filter:drop-shadow(0 34px 26px rgba(55,37,22,.22)); }
 .publication-number { position:absolute;right:.8rem;bottom:.8rem;z-index:4;display:grid;place-items:center;width:2.35rem;height:2.35rem;border-radius:50%;background:rgba(11,11,10,.88);color:var(--catalog-white);font:500 .57rem/1 var(--font-body,Manrope,sans-serif);letter-spacing:.08em; }
-.publication-copy { display:grid;gap:.85rem;margin-top:2rem;border-top:1px solid rgba(11,11,10,.22);padding-top:1.35rem; }
-.publication-brand { color:#9e633b;font:650 .58rem/1.3 var(--font-body,Manrope,sans-serif);letter-spacing:.19em;text-transform:uppercase; }
-.publication-copy h3 { margin:0;color:var(--catalog-ink);font:400 clamp(1.75rem,2.35vw,2.75rem)/.96 var(--catalog-serif);letter-spacing:-.035em; }
+.publication-copy { display:flex;flex-direction:column;gap:.85rem;height:100%;margin-top:2rem;border-top:1px solid rgba(11,11,10,.22);padding-top:1.35rem; }
+.publication-brand { color:var(--catalog-copper-dark);font:650 .58rem/1.3 var(--font-body,Manrope,sans-serif);letter-spacing:.19em;text-transform:uppercase; }
+.publication-copy h3 { min-height:1.92em;margin:0;color:var(--catalog-ink);font:400 clamp(1.75rem,2.35vw,2.75rem)/.96 var(--catalog-serif);letter-spacing:-.035em; }
 .publication-meta { display:flex;gap:.65rem;flex-wrap:wrap;color:rgba(11,11,10,.55);font:600 .58rem/1.4 var(--font-body,Manrope,sans-serif);letter-spacing:.1em;text-transform:uppercase; }
-.publication-meta span+span::before { content:"•";margin-right:.65rem;color:#9e633b; }
-.publication-actions { display:flex;gap:1.5rem;align-items:center;margin-top:.35rem; }
+.publication-meta span+span::before { content:"•";margin-right:.65rem;color:var(--catalog-copper-dark); }
+.publication-actions { display:flex;gap:1.5rem;align-items:center;margin-top:auto;padding-top:.35rem; }
 .publication-actions button,.publication-actions a { min-height:42px;border:0;border-bottom:1px solid rgba(11,11,10,.55);padding:.45rem 0;background:transparent;color:var(--catalog-ink);font:650 .59rem/1 var(--font-body,Manrope,sans-serif);letter-spacing:.14em;text-transform:uppercase;cursor:pointer; }
 .publication-actions a { color:rgba(11,11,10,.55); }
-.publication-actions button:hover,.publication-actions a:hover { border-color:#9e633b;color:#9e633b; }
+.publication-actions button:hover,.publication-actions a:hover { border-color:var(--catalog-copper-dark);color:var(--catalog-copper-dark); }
 .catalog-empty { margin-top:4rem;color:rgba(11,11,10,.6);text-align:center; }
 
 /* Reader */
@@ -141,7 +158,8 @@ body.catalog-reader-open { overflow:hidden!important; }
 }
 
 @media (max-width:768px) {
-    .catalog-library-page .header,.catalog-library-page .header.scrolled { background:rgba(11,11,10,.97)!important; }
+    .catalog-library-page .header:not(.scrolled) { background:transparent!important;backdrop-filter:none!important;border-bottom-color:transparent!important; }
+    .catalog-library-page .header.scrolled { background:rgba(11,11,10,.97)!important; }
     .catalog-hero { min-height:auto;padding-top:var(--site-header-height,64px); }
     .catalog-hero-shell { display:flex;flex-direction:column;width:100%;min-height:0; }
     .catalog-hero-copy { z-index:5;width:100%;padding:3.4rem 1.35rem 1.2rem; }
@@ -163,8 +181,9 @@ body.catalog-reader-open { overflow:hidden!important; }
     .catalog-filter-list::-webkit-scrollbar { display:none; }.catalog-filter-list button { flex:0 0 auto; }
     .catalog-publication-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:3.8rem 1.1rem;margin-top:3.8rem; }
     .catalog-publication,.catalog-publication.is-landscape { grid-column:span 1; }.catalog-publication.is-landscape { grid-column:1/-1; }
-    .publication-cover { width:100%; }.publication-copy { gap:.65rem;margin-top:1.35rem;padding-top:1rem; }
-    .publication-copy h3 { font-size:clamp(1.4rem,6vw,1.85rem);line-height:1; }
+    .catalog-publication:not(.is-landscape) .publication-cover-button { min-height:0;aspect-ratio:1200/1697; }
+    .publication-cover { width:100%;max-height:100%; }.publication-copy { gap:.65rem;margin-top:1.35rem;padding-top:1rem; }
+    .publication-copy h3 { min-height:2em;font-size:clamp(1.4rem,6vw,1.85rem);line-height:1; }
     .publication-brand,.publication-meta { font-size:.5rem; }.publication-meta { display:grid;gap:.25rem; }.publication-meta span+span::before { display:none; }
     .publication-actions { align-items:flex-start;flex-direction:column;gap:.25rem; }
     .publication-actions button,.publication-actions a { width:100%;min-height:40px;font-size:.5rem;text-align:left; }
@@ -199,3 +218,5 @@ body.catalog-reader-open { overflow:hidden!important; }
     .catalog-library-page *,.catalog-library-page *::before,.catalog-library-page *::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; }
     .catalog-publication { opacity:1;transform:none; }
 }
+
+.catalog-library-page .catalog-eyebrow,.catalog-library-page .publication-brand,.catalog-library-page .publication-meta,.catalog-library-page .publication-actions button,.catalog-library-page .publication-actions a,.catalog-library-page .reader-top-actions a,.catalog-library-page .reader-top-actions button,.catalog-library-page .reader-bottombar button,.catalog-library-page .reader-bottombar output{font-size:max(.75rem,12px)!important}

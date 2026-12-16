@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('.header');
 
     if (header) {
-        const headerThreshold = document.body.classList.contains('collection-page') ? 8 : 50;
+        const headerThreshold = 12;
         const updateHeaderState = () => header.classList.toggle('scrolled', window.scrollY > headerThreshold);
         updateHeaderState();
         if (document.body.classList.contains('collection-page')) {
@@ -534,6 +534,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (metaDescription) {
                 metaDescription.setAttribute('content', description.slice(0, 155));
             }
+            const socialMeta = {
+                'og:title': document.title,
+                'og:description': description.slice(0, 155),
+                'og:image': product.image ? new URL(product.image, window.location.href).href : ''
+            };
+            Object.entries(socialMeta).forEach(([property, content]) => {
+                const meta = document.querySelector(`meta[property="${property}"]`);
+                if (meta && content) meta.setAttribute('content', content);
+            });
 
             const categoryLabel = categoryLabels[product.category] || 'Profesyonel Ürün';
             const descriptionHtml = formatProductDescription(product.description);
@@ -785,12 +794,12 @@ function initStats() {
             const eased = easeOutQuart(progress);
             const current = Math.round(eased * target);
 
-            countEl.textContent = current.toLocaleString('tr-TR');
+            countEl.textContent = el.dataset.format === 'plain' ? String(current) : current.toLocaleString('tr-TR');
 
             if (progress < 1) {
                 requestAnimationFrame(update);
             } else {
-                countEl.textContent = target.toLocaleString('tr-TR');
+                countEl.textContent = el.dataset.format === 'plain' ? String(target) : target.toLocaleString('tr-TR');
             }
         }
 

@@ -1,12 +1,24 @@
 .contact-page {
-    --contact-black: #080808;
-    --contact-ink: #11100f;
-    --contact-paper: #eee7de;
-    --contact-paper-deep: #ded1c2;
-    --contact-accent: var(--color-accent, #d3a06a);
+    --contact-black: var(--brand-dark, #0d0c0b);
+    --contact-ink: var(--brand-ink, #171310);
+    --contact-paper: var(--brand-cream, #f3ece2);
+    --contact-paper-deep: var(--brand-cream-alt, #e6d9c9);
+    --contact-accent: var(--brand-copper-light, #d3a06a);
+    --contact-accent-dark: var(--brand-copper-dark, #8a4f28);
+    --contact-accent-deep: var(--contact-accent-dark);
     --contact-serif: Georgia, 'Times New Roman', serif;
     background: var(--contact-black);
     color: #fff;
+}
+
+.contact-page .contact-kicker,
+.contact-page .contact-action,
+.contact-page .contact-line span,
+.contact-page .store-photo figcaption,
+.contact-page .visit-hours dt,
+.contact-page .visit-hours dd,
+.contact-page .contact-instagram-link span {
+    font-size: max(.75rem, 12px) !important;
 }
 
 .contact-page main {
@@ -162,7 +174,7 @@
     aspect-ratio: 16 / 10;
     margin: 0;
     padding: 9px;
-    background: #eee6dc;
+    background: var(--contact-paper);
     box-shadow: 0 26px 70px rgba(0, 0, 0, .35);
     z-index: 2;
 }
@@ -293,7 +305,7 @@
 }
 
 .contact-page .store-visit .contact-kicker {
-    color: #835a35;
+    color: var(--contact-accent-dark);
 }
 
 .contact-page .store-visit-heading {
@@ -600,7 +612,7 @@
 
 .contact-page .contact-hub {
     padding: clamp(82px, 8vw, 124px) 0;
-    background: #eee8df;
+    background: var(--contact-paper);
     color: #171310;
 }
 
@@ -642,8 +654,8 @@
     padding: clamp(28px, 3.4vw, 50px);
     display: flex;
     flex-direction: column;
-    border: 1px solid #d5ccc2;
-    background: #f8f4ee;
+    border: 1px solid rgba(23, 19, 16, .16);
+    background: var(--contact-paper-deep);
     color: #171310;
 }
 
@@ -1057,3 +1069,6 @@
         transform: none;
     }
 }
+
+.contact-page .contact-kicker,.contact-page .contact-action,.contact-page .contact-line span,.contact-page .store-photo figcaption,.contact-page .visit-hours dt,.contact-page .visit-hours dd,.contact-page .contact-instagram-link span{font-size:max(.75rem,12px)!important}
+.contact-page .store-visit-heading h2 em{color:var(--contact-accent-dark)}

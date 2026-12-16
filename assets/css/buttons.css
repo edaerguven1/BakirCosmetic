@@ -1,0 +1,152 @@
+/*
+ * Bakır Cosmetic — ortak buton sistemi
+ * Her sayfada EN SON yüklenir. Üç tür vardır:
+ *   1. Ana buton    : dolu bakır, sayfanın en önemli işlemi
+ *   2. İkinci buton : ince çerçeve
+ *   3. Bağlantı     : altı çizgili yazı
+ * Yeni butonlarda .btn .btn-copper veya .btn .btn-outline kullanın.
+ *
+ * ":is(#ui, ...)" yalnızca öncelik içindir: eski sayfa stillerindeki
+ * !important kurallarının önüne geçer. Sayfada #ui adlı bir öğe yoktur.
+ */
+:root {
+    --ui-copper: #d3a06a;
+    --ui-copper-hover: #e4b98c;
+    --ui-ink: #171310;
+    --ui-height: 50px;
+    --ui-radius: 2px;
+    --ui-font: 700 12px/1.25 var(--font-body, 'Manrope', sans-serif);
+    --ui-spacing: .1em;
+    --ui-ease: .25s ease;
+}
+
+/* ---------- Ana ve ikinci butonun ortak ölçüleri ---------- */
+:is(#ui, .btn, .studio-button, .contact-action, .image-stream-link, .product-whatsapp-cta, .mobile-cta, .collection-load-more button, .collection-empty-actions button, .collection-empty-actions a):not([hidden]) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+}
+
+:is(#ui, .btn, .studio-button, .contact-action, .image-stream-link, .product-whatsapp-cta, .product-mobile-sticky-cta, .mobile-cta, .collection-load-more button, .collection-empty-actions button, .collection-empty-actions a) {
+    min-height: var(--ui-height) !important;
+    padding: 10px 26px !important;
+    border-radius: var(--ui-radius) !important;
+    font: var(--ui-font) !important;
+    letter-spacing: var(--ui-spacing) !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    text-transform: uppercase !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    cursor: pointer;
+    transition: background-color var(--ui-ease), border-color var(--ui-ease), color var(--ui-ease) !important;
+}
+
+/* Eski parlama ve kayan dolgu efektleri */
+:is(#ui, .btn)::before,
+:is(#ui, .btn)::after {
+    display: none !important;
+}
+
+/* ---------- 1. Ana buton ---------- */
+:is(#ui, .btn-copper, .studio-button, .contact-action--filled, .product-whatsapp-cta, .product-mobile-sticky-cta, .collection-empty-actions a) {
+    border: 1px solid var(--ui-copper) !important;
+    background: var(--ui-copper) !important;
+    color: var(--ui-ink) !important;
+}
+
+:is(#ui, .btn-copper, .studio-button, .contact-action--filled, .product-whatsapp-cta, .product-mobile-sticky-cta, .collection-empty-actions a):is(:hover, :focus-visible) {
+    border-color: var(--ui-copper-hover) !important;
+    background: var(--ui-copper-hover) !important;
+    color: var(--ui-ink) !important;
+    transform: none !important;
+}
+
+:is(#ui, .product-whatsapp-cta, .product-mobile-sticky-cta) i {
+    color: inherit !important;
+}
+
+/* ---------- 2. İkinci buton ---------- */
+:is(#ui, .btn-transparent, .btn-outline, .image-stream-link, .contact-action:not(.contact-action--filled), .mobile-cta, .collection-load-more button, .collection-empty-actions button) {
+    border: 1px solid rgba(255, 255, 255, .42) !important;
+    background: transparent !important;
+    color: #fff !important;
+}
+
+:is(#ui, .btn-transparent, .btn-outline, .image-stream-link, .contact-action:not(.contact-action--filled), .mobile-cta, .collection-load-more button, .collection-empty-actions button):is(:hover, :focus-visible) {
+    border-color: var(--ui-copper) !important;
+    background: var(--ui-copper) !important;
+    color: var(--ui-ink) !important;
+    transform: none !important;
+}
+
+/* ---------- 3. Altı çizgili bağlantı (rengini bulunduğu bölümden alır) ---------- */
+:is(#ui, .ritual-link, .studio-text-link, .studio-project-expand, .catalog-hero-cta, .about-outline-link, .about-signature-copy > a, .collection-campaign-copy > a, .collection-closing a, .contact-visit-card a, .publication-actions button, .publication-actions a, .products-section .p-info a, .product-detail-error a) {
+    min-height: 44px !important;
+    padding: 8px 0 !important;
+    font: var(--ui-font) !important;
+    letter-spacing: var(--ui-spacing) !important;
+    text-decoration: none !important;
+    text-transform: uppercase !important;
+    align-items: center !important;
+    gap: 14px !important;
+}
+
+:is(#ui, .products-section .p-info a) {
+    align-self: flex-start !important;
+    border-bottom: 1px solid currentColor !important;
+}
+
+/* ---------- Oklar ve odak ---------- */
+:is(#ui, .btn, .studio-button, .contact-action, .image-stream-link, .product-whatsapp-cta, .collection-load-more button, .ritual-link, .studio-text-link, .studio-project-expand, .catalog-hero-cta, .about-outline-link, .about-signature-copy > a, .collection-campaign-copy > a, .collection-closing a, .contact-visit-card a) > :is(span, b)[aria-hidden="true"] {
+    margin: 0 !important;
+    color: inherit !important;
+    font: 400 15px/1 var(--font-body, 'Manrope', sans-serif) !important;
+    letter-spacing: 0 !important;
+}
+
+:is(#ui, .btn, .studio-button, .contact-action, .image-stream-link, .product-whatsapp-cta, .product-mobile-sticky-cta, .mobile-cta, .collection-load-more button, .collection-empty-actions button, .collection-empty-actions a, .ritual-link, .studio-text-link, .catalog-hero-cta):focus-visible {
+    outline: 2px solid var(--ui-copper) !important;
+    outline-offset: 4px !important;
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 768px) {
+    :root { --ui-height: 48px; }
+
+    :is(#ui, .hero-slider-container .hero-actions .btn) {
+        padding: 8px 12px !important;
+        gap: 8px !important;
+        letter-spacing: .04em !important;
+        flex: 1 1 auto !important;
+    }
+
+    :is(#ui, .hero-slider-container .hero-actions .btn:only-child) {
+        flex: 0 1 auto !important;
+        padding-inline: 22px !important;
+    }
+
+    /* Açık renkli kampanya görsellerinde ikinci buton koyu yazılır */
+    :is(#ui, .hero-slide:not([data-slide="1"]) .hero-actions .btn-transparent) {
+        border-color: rgba(43, 32, 24, .72) !important;
+        background: rgba(255, 255, 255, .3) !important;
+        color: var(--ui-ink) !important;
+    }
+}
+
+/* Dar telefonlarda açılış butonlarında ok gizlenir, yazıya yer kalır */
+@media (max-width: 374px) {
+    :is(#ui, .hero-slider-container .hero-actions .btn:not(:only-child)) > span[aria-hidden="true"] {
+        display: none !important;
+    }
+}
+
+/* Mobil filtre penceresinin alt butonları: renkleri zaten doğru, yazı ve köşe eşitlenir */
+:is(#ui, .collection-filter-sheet > footer button) {
+    min-height: var(--ui-height) !important;
+    padding: 8px !important;
+    border-radius: var(--ui-radius) !important;
+    font: var(--ui-font) !important;
+    letter-spacing: .04em !important;
+}

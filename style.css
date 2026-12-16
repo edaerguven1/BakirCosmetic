@@ -2,9 +2,17 @@
    1. VARIABLES & RESET
    ========================================= */
 :root {
-    --color-accent: #D3A06A;
+    /* Bakır Cosmetic brand palette: light copper on dark, dark copper on cream. */
+    --brand-dark: #0D0C0B;
+    --brand-copper-light: #D3A06A;
+    --brand-copper-dark: #8A4F28;
+    --brand-cream: #F3ECE2;
+    --brand-cream-alt: #E6D9C9;
+    --brand-ink: #171310;
+    --color-accent: var(--brand-copper-light);
+    --color-accent-dark: var(--brand-copper-dark);
     --site-header-height: 80px;
-    --color-void: #0a0a0a;
+    --color-void: var(--brand-dark);
     --color-surface: #121212;
     --color-surface-hover: #1a1a1a;
     --color-copper: var(--color-accent);
@@ -24,17 +32,22 @@
 }
 
 [data-theme="light"] {
-    --color-void: #f5f5f5;
-    --color-surface: #ffffff;
-    --color-surface-hover: #ebebeb;
-    --color-text-main: #1a1a1a;
+    --color-void: var(--brand-cream);
+    --color-surface: var(--brand-cream);
+    --color-surface-hover: var(--brand-cream-alt);
+    --color-text-main: var(--brand-ink);
     --color-text-muted: #555555;
     --color-border: #d0d0d0;
 }
 
 [data-theme="light"] .header {
-    background-color: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    background-color: transparent;
+    box-shadow: none;
+}
+
+[data-theme="light"] .header.scrolled {
+    background-color: rgba(10, 10, 10, 0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
 }
 
 [data-theme="light"] .logo {
@@ -45,6 +58,11 @@
     color: #1a1a1a;
 }
 
+[data-theme="light"] .header.scrolled .logo,
+[data-theme="light"] .header.scrolled .desktop-nav a {
+    color: #f5f5f5;
+}
+
 [data-theme="light"] .theme-toggle {
     border-color: #ccc;
     color: #333;
@@ -52,6 +70,10 @@
 
 [data-theme="light"] .burger-menu span {
     background-color: #1a1a1a;
+}
+
+[data-theme="light"] .header.scrolled .burger-menu span {
+    background-color: #fff;
 }
 
 /* Theme Transition */
@@ -237,6 +259,10 @@ h4,
     width: 100%;
     z-index: 100;
     padding: 30px 0;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    backdrop-filter: none;
+    box-shadow: none;
     transition: var(--transition-fast);
 }
 
@@ -245,6 +271,15 @@ h4,
     backdrop-filter: blur(10px);
     padding: 20px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.header.scrolled .logo,
+.header.scrolled .desktop-nav a {
+    color: #f5f5f5;
+}
+
+.header.scrolled .burger-menu span {
+    background-color: #fff;
 }
 
 .header-inner {
@@ -343,9 +378,14 @@ h4,
 
 /* Compact header for phones and the tablet range before desktop navigation starts. */
 @media (max-width: 899.98px) {
-    .header,
-    .header.scrolled {
+    .header {
         padding: clamp(13px, 2.2vw, 17px) 0;
+        background: transparent;
+        border-bottom-color: transparent;
+        backdrop-filter: none;
+    }
+
+    .header.scrolled {
         background: rgba(10, 10, 10, 0.9);
         border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         backdrop-filter: blur(14px);
@@ -423,6 +463,27 @@ h4,
 
 .desktop-nav a:hover {
     color: var(--color-copper);
+}
+
+/* Keep the navigation confidently scaled and evenly spread on wide displays. */
+@media (min-width: 1440px) {
+    .header .container.header-inner {
+        width: 100%;
+        max-width: none;
+        padding-inline: clamp(48px, 4vw, 96px);
+    }
+
+    .header .logo {
+        font-size: 1.7rem;
+    }
+
+    .desktop-nav {
+        gap: clamp(38px, 2.4vw, 54px);
+    }
+
+    .desktop-nav a {
+        font-size: 1rem;
+    }
 }
 
 
@@ -1007,7 +1068,7 @@ h4,
     font-family: var(--font-display);
     font-size: 1.5rem;
     font-weight: 800;
-    color: #444;
+    color: #9b9b9b;
     text-transform: uppercase;
     transition: 0.3s;
     white-space: nowrap;
@@ -3085,10 +3146,10 @@ h4,
 /* Label Styling */
 .stats-label {
     font-family: var(--font-body);
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 4px;
     text-transform: uppercase;
-    color: var(--color-text-muted);
+    color: #b8b8b8;
     margin: 0;
 }
 
@@ -3824,7 +3885,7 @@ html {
     justify-content: center;
     column-gap: 0.2em;
     color: #f5efe8;
-    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-family: "Iowan Old Style", Baskerville, Georgia, "Times New Roman", serif;
     font-size: clamp(4.1rem, 7.4vw, 8.7rem);
     font-weight: 400;
     letter-spacing: -0.052em;
@@ -3863,7 +3924,7 @@ html {
 
 .manifesto-values li {
     color: #e5d2be;
-    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-family: "Iowan Old Style", Baskerville, Georgia, "Times New Roman", serif;
     font-size: clamp(1.25rem, 1.7vw, 1.75rem);
     font-weight: 400;
     letter-spacing: 0.03em;
@@ -3917,7 +3978,7 @@ html {
 
 .cinematic-stage {
     overflow: hidden;
-    background: #e5d2be;
+    background: var(--brand-cream);
     isolation: isolate;
 }
 
@@ -3997,7 +4058,7 @@ html {
 .cinematic-intro h2 {
     margin: 0;
     color: #f7f2ec;
-    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-family: "Iowan Old Style", Baskerville, Georgia, "Times New Roman", serif;
     font-size: clamp(4.2rem, 6.2vw, 7.6rem);
     font-weight: 400;
     letter-spacing: -0.055em;
@@ -4099,7 +4160,7 @@ html {
     max-width: 11ch;
     margin: 0;
     color: #171412;
-    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-family: "Iowan Old Style", Baskerville, Georgia, "Times New Roman", serif;
     font-size: clamp(3rem, 4.5vw, 5.7rem);
     font-weight: 400;
     letter-spacing: -0.05em;
@@ -4270,7 +4331,7 @@ html {
 
 .cinematic-progress-current {
     color: #efc38d;
-    font-family: "Cormorant Garamond", Georgia, serif;
+    font-family: "Iowan Old Style", Baskerville, Georgia, "Times New Roman", serif;
     font-size: 1.45rem;
     font-weight: 500;
     letter-spacing: 0;
@@ -4444,7 +4505,7 @@ html {
 #cosmetic-rituals .sticky-left h2 {
     max-width: 7.5ch;
     color: #f5efe8;
-    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-family: "Iowan Old Style", Baskerville, Georgia, "Times New Roman", serif;
     font-size: clamp(3.7rem, 5.2vw, 6.1rem);
     font-weight: 400;
     letter-spacing: -0.045em;
@@ -4554,7 +4615,7 @@ html {
     max-width: 11ch;
     margin: 0 0 24px;
     color: var(--ritual-ink);
-    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-family: "Iowan Old Style", Baskerville, Georgia, "Times New Roman", serif;
     font-size: clamp(2.55rem, 4.1vw, 4.7rem);
     font-weight: 400;
     letter-spacing: -0.045em;

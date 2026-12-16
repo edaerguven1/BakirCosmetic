@@ -39,7 +39,8 @@
             { id: 'color', label: 'Saç Renklendirme', image: 'assets/images/collection-category-color.jpg', alt: 'Traverten üzerinde profesyonel saç renkleri, boya kasesi ve fırçası', categories: ['hair-dye', 'bleach', 'oxidant'] },
             { id: 'styling', label: 'Saç Şekillendirme', image: 'assets/images/collection-category-styling.jpg', alt: 'Dalgalanan parlak saç, şampanya tonlu tarak ve profesyonel şekillendirme araçları', categories: ['styling-spray', 'foam', 'wax-gel'] },
             { id: 'care', label: 'Saç Bakımı', image: 'assets/images/collection-category-care.jpg', alt: 'Su, ipek ve traverten ile editorial saç bakım sahnesi', categories: ['care', 'shampoo', 'conditioner', 'mask', 'care-oil', 'serum', 'protein-care'] },
-            { id: 'men', label: 'Erkek Bakımı', image: 'assets/images/collection-category-men.jpg', alt: 'Koyu taş yüzeyde profesyonel tarak, makas ve bakım havlusu', categories: ['men-hair-care'] }
+            { id: 'men', label: 'Erkek Bakımı', image: 'assets/images/collection-category-men.jpg', alt: 'Koyu taş yüzeyde profesyonel tarak, makas ve bakım havlusu', categories: ['men-hair-care'] },
+        { id: 'beauty', label: 'Salon & Güzellik', image: 'assets/images/category-salon-beauty-v2.jpg', alt: 'Traverten tezgâhta profesyonel salon bakım ve güzellik ekipmanları', categories: ['salon-beauty'] }
         ];
 
         const actualCategories = new Set(products.map((product) => product.category));
@@ -190,11 +191,10 @@
 
         function renderCategoryVisuals() {
             elements.categoryVisuals.innerHTML = groups.map((group) => {
-                const count = products.filter((item) => group.categories.includes(item.category)).length;
                 const active = state.group === group.id;
                 return `<button type="button" class="category-card${active ? ' is-active' : ''}" data-group="${escapeHtml(group.id)}" aria-pressed="${active}">
                     <span class="category-card-image"><img src="${escapeHtml(group.image)}" alt="${escapeHtml(group.alt)}" loading="lazy" decoding="async"></span>
-                    <span class="category-card-meta"><strong>${escapeHtml(group.label)}</strong><small>${count} ürün</small></span>
+                    <span class="category-card-meta"><strong>${escapeHtml(group.label)}</strong></span>
                 </button>`;
             }).join('');
         }
@@ -380,6 +380,9 @@
 
         function restoreReturnState() {
             try {
+                const shouldRestore = sessionStorage.getItem('bakir-collection-restore') === '1';
+                sessionStorage.removeItem('bakir-collection-restore');
+                if (!shouldRestore) return;
                 const raw = sessionStorage.getItem('bakir-collection-return');
                 if (!raw) return;
                 const saved = JSON.parse(raw);
@@ -489,7 +492,6 @@
             state = readStateFromUrl();
             renderAll();
         });
-        window.addEventListener('pagehide', saveReturnState);
 
         renderAll();
         document.body.classList.add('collection-ready');

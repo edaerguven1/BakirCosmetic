@@ -692,7 +692,7 @@ window.PRODUCT_DATA = [
         "name": "Olaplex No. 5Fine Bond Maintenance Onarıcı Saç Kremi",
         "category": "conditioner",
         "brand": "Olaplex",
-        "image": "assets/images/products/product_pf9236b9565f3.png-",
+        "image": "assets/images/products/product_pf9236b9565f3.png",
         "description": "•\tİnce telli saçlar için en çok tercih edilen saç kremlerinden biridir.\n\n•\tKlinik test sonuçlarına göre saç hacmini anında artırmaya yardımcı olur ve sadece 1 yıkamada günlük hasarı azaltmaya yardımcı olurken, gün boyu dolgun görünümün korunmasını destekler.*\n\n•\tİpeksi dokulu formülü, saçı ağırlaştırmadan nem kazandırır ve taramayı belirgin şekilde kolaylaştırır,saçı yumuşak, pürüzsüz ve dolgun gösterir.\n\n•\tİnce telli düz, dalgalı, kıvırcık ve yoğun kıvırcık saç tipleri ve tüm gözeneklilik seviyeleri için uygundur.\n\n•\tEsnek Polimerler; Saça hacim kazandırmaya yardımcı olur ve diplerde lifting etkisi sağlar.\n\n•\tPatentli OLAPLEX Bond Building Technology™; Saçın dayanıklılığını arttırır ve disülfit bağlarını hedef alarak hasarın azaltılmasına yardımcı olur.\n\n•\tDüşük Moleküler Ağırlıklı Hyaluronik Asit; Saça yumuşaklık ve nem kazandırır.\n\n•\tHydra-Balancing Matrix; İnce telli saçları ağırlaştırmadan temizler ve ve aşırı yükleme yapmadan dengeli bir nemlendirme sağlar.\n\n•\tVegan formülü dermatolojik olarak test edilmiştir.\n\n•\tBoyalı ve kimyasal işlem görmüş saçlar için uygundur.\n\n•\tProtein, silikon, sülfat (SLS/SLES), ftalat, fosfat, MIC/MIT, paraben içermez.\n\nKlinik Sonuçlar:\n\n•\tAnında 2 kata kadar daha hacimli görünüm, gün boyu kalıcı dolgunluk*\n\n•\tTek Yıkamada günlük hasarı azaltmaya yardımcı olur.\n\n•\tMoleküler düzeyde 2 kat daha güçlü saçlar.\n\n•\t%60’a kadar daha az kırılma sağlayarak saç uzunluğunu ve dolgunluğunu korumaya yardımcı olur.*\n\n•\t%90’a kadar daha fazla nem etkisi.*\n\n•\t%90’a kadar daha kolay tarama.*\n\n•\tTek yıkamada daha yumuşak, parlak ve kolay şekil alan saç görünümü.*\n\n*No.4FINE Bond Maintenance® Shampoo ile birlikte kullanıldığında.\n\nUygulama\n\n•\tYüksek konsantrosyonlu formülü sayesinde az miktarda ürün kullanımı yeterlidir.\n\n•\tNo.4FINE Bond Maintenance® Şampuan ile yıkadıktan sonra avcunuza yeterli miktarda ürünü alın ve saçın orta boylarından uçlarına doğru uygulayın.\n\n•\tGöz ile temasından kaçının.\n\n•\tProfesyonel İpucu: Her türlü hasarı tamamen onarmak için haftada 1 kez No.3PLUS Complete Repair Pre-Shampoo Treatment ile birlikte kullanılması tavsiye edilir."
     },
     {
@@ -785,7 +785,7 @@ window.PRODUCT_DATA = [
     },
     {
         "id": "paf0b32e42062",
-        "name": "Vasso Professional  Vasso Aqua Therapy Moisture Boost Shampoo- Nem Yükleme Şampuanı",
+        "name": "Vasso Professional Aqua Therapy Moisture Boost Shampoo - Nem Yükleme Şampuanı",
         "category": "shampoo",
         "brand": "Vasso",
         "image": "assets/images/products/product_paf0b32e42062.png",
@@ -1129,7 +1129,7 @@ window.PRODUCT_DATA = [
     },
     {
         "id": "pd0992fd50cf0",
-        "name": "Schwarzkopf Professional Igora Royal Highlifts Kalıcı Krem Saç Boyası",
+        "name": "Schwarzkopf Professional Igora Royal Highlifts Soğuk Sarı Kalıcı Krem Saç Boyası",
         "category": "hair-dye",
         "brand": "Schwarzkopf",
         "image": "assets/images/products/product_pd0992fd50cf0.webp",
@@ -1137,7 +1137,7 @@ window.PRODUCT_DATA = [
     },
     {
         "id": "p1234b30da20c",
-        "name": "Schwarzkopf Professional Igora Royal Highlifts Kalıcı Krem Saç Boyası",
+        "name": "Schwarzkopf Professional Igora Royal Highlifts Altın Sarı Kalıcı Krem Saç Boyası",
         "category": "hair-dye",
         "brand": "Schwarzkopf",
         "image": "assets/images/products/product_p1234b30da20c.webp",
@@ -1176,3 +1176,19 @@ window.PRODUCT_DATA = [
         "description": "makyajınızın gün boyu ilk anki tazeliğini, canlılığını ve kalıcılığını korumak üzere tasarlanmış profesyonel bir sabitleme spreyidir. İnce sis yapılı özel formülü sayesinde ciltte ağırlık veya yapışkanlık hissi bırakmadan hızla kurur; gün içinde ısı, nem veya terleme nedeniyle oluşabilecek akma, bulaşma ve parlama problemlerinin önüne geçer. Tüm cilt tiplerine uyum sağlayan bu sprey, ten ve göz makyajını kilitleyerek gün boyu pürüzsüz ve doğal bir görünüm sunar. Kullanımı için makyaj tamamlandıktan sonra kutu iyice çalkalanır, gözler ve ağız kapalı tutularak yüze yaklaşık 20 - 25 cm mesafeden eşit adımlarla püskürtülür ve kendiliğinden kurumaya bırakılır."
     }
 ];
+
+// Prefer the optimized WebP copies generated for legacy PNG product assets.
+// Existing JPG/WebP records and intentionally exceptional paths remain unchanged.
+window.PRODUCT_DATA = window.PRODUCT_DATA.map((product) => ({
+    ...product,
+    name: typeof product.name === 'string' ? product.name.replace(/\s+/g, ' ').trim() : product.name,
+    description: typeof product.description === 'string'
+        ? product.description.replace(/^(\s*)([a-zçğıöşü])/u, (_, space, letter) => `${space}${letter.toLocaleUpperCase('tr-TR')}`)
+        : product.description,
+    image: typeof product.image === 'string' && product.id !== 'pf9236b9565f3'
+        ? product.image.replace(/\.png$/, '.webp')
+        : product.image,
+    gallery: Array.isArray(product.gallery)
+        ? product.gallery.map((image) => typeof image === 'string' ? image.replace(/\.png$/, '.webp') : image)
+        : product.gallery
+}));

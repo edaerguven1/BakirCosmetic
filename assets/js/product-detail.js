@@ -361,9 +361,8 @@
                 <div class="product-meta"><span>${escapeHtml(categoryLabel)}</span>${facts.map((fact) => `<span>${escapeHtml(fact.value)}</span>`).join('')}</div>
                 <p class="product-intro">${escapeHtml(summary)}</p>
                 <div class="product-contact-block">
-                    <p>Güncel fiyat, stok bilgisi ve profesyonel salon siparişleriniz için bizimle iletişime geçin.</p>
                     <a class="product-whatsapp-cta" href="${escapeHtml(whatsappUrl)}" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp'tan fiyat ve stok sor</span><b aria-hidden="true">↗</b>
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp'tan sor</span>
                     </a>
                 </div>
                 <div class="product-information">${renderSections(descriptionParts, facts)}</div>

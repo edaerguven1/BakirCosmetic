@@ -17,13 +17,27 @@
         'assets/images/salon1.webp',
         'assets/images/salon2.webp',
         'assets/images/salon3.jpg',
-        'assets/images/salon4.webp'
+        'assets/images/salon4.webp',
+        'assets/images/studio-projects/studio-project-05.jpg?v=2',
+        'assets/images/studio-projects/studio-project-06.jpg',
+        'assets/images/studio-projects/studio-project-07.jpg',
+        'assets/images/studio-projects/studio-project-08.jpg',
+        'assets/images/studio-projects/studio-project-09.jpg',
+        'assets/images/studio-projects/studio-project-10.jpg',
+        'assets/images/studio-projects/studio-project-11.jpg'
     ];
     const projectNames = [
         'Modern salon iç mekân projesi',
         'Premium kuaför salonu tasarımı',
         'Aydınlık salon mimarisi',
-        'Çağdaş güzellik stüdyosu'
+        'Çağdaş güzellik stüdyosu',
+        'Kristal avizeli aydınlık güzellik salonu',
+        'Beton dokulu modern kuaför salonu',
+        'Ahşap detaylı sıcak erkek bakım salonu',
+        'Tuğla duvarlı endüstriyel berber salonu',
+        'Yeşil koltuklu premium güzellik salonu',
+        'Gün ışığı alan ferah kuaför salonu',
+        'Doğal taş ve nötr tonlarda lüks bakım salonu'
     ];
     const path = {
         perspective: 30,
@@ -167,7 +181,7 @@
     }
 
     function buildDesktopCorridor() {
-        const cardsPerRail = 9;
+        const cardsPerRail = images.length;
         const speed = 18;
         const axis = 55;
         const instance = Math.random().toString(36).slice(2, 9);
@@ -219,6 +233,26 @@
         });
     }
 
-    mobileMedia.addEventListener('change', rebuildGallery);
-    rebuildGallery();
+    let galleryReady = false;
+
+    function activateGallery() {
+        if (galleryReady) return;
+        galleryReady = true;
+        rebuildGallery();
+    }
+
+    mobileMedia.addEventListener('change', () => {
+        if (galleryReady) rebuildGallery();
+    });
+
+    if ('IntersectionObserver' in window) {
+        const galleryObserver = new IntersectionObserver((entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            galleryObserver.disconnect();
+            activateGallery();
+        }, { rootMargin: '500px 0px' });
+        galleryObserver.observe(section);
+    } else {
+        activateGallery();
+    }
 }());
